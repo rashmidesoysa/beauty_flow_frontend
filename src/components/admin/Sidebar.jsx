@@ -15,8 +15,7 @@ import {
   FaHourglassHalf,
   FaClipboardList,
   FaStar,
-  FaGift,
-  FaCog,
+    FaCog,
   FaSignOutAlt,
   FaFolder,
 } from "react-icons/fa";
@@ -25,64 +24,32 @@ import { useAuth } from "../../context/AuthContext";
 
 // Menu items with submenus
 const menuItems = [
-  {
-    path: "/admin",
-    name: "Dashboard",
-    icon: FaTachometerAlt,
-    exact: true,
-  },
+  { path: "/admin", name: "Dashboard", icon: FaTachometerAlt, exact: true },
   {
     name: "Catalog",
     icon: FaBox,
     submenu: [
-      { path: "/admin/products", name: "All Products", icon: FaTags },
-      { path: "/admin/items", name: "Items", icon: FaBox },
-      {
-        path: "/admin/products/categories",
-        name: "Categories",
-        icon: FaPalette,
-      },
-      {
-        path: "/admin/products/subcategories",
-        name: "Subcategories",
-        icon: FaFolder,
-      },
+      { path: "/admin/items", name: "Items", icon: FaTags },
+      { path: "/admin/products/categories", name: "Categories", icon: FaPalette },
+      { path: "/admin/products/subcategories", name: "Subcategories", icon: FaFolder },
       { path: "/admin/products/brands", name: "Brands", icon: FaStar },
-      {
-        path: "/admin/products/offers",
-        name: "Offers & Discounts",
-        icon: FaGift,
-      },
     ],
   },
+  { path: "/admin/orders", name: "Orders", icon: FaShoppingCart },
   {
-    name: "Orders",
-    icon: FaShoppingCart,
-    submenu: [
-      { path: "/admin/orders", name: "All Orders", icon: FaClipboardList },
-      {
-        path: "/admin/orders/pending",
-        name: "Pending Orders",
-        icon: FaHourglassHalf,
-      },
-      { path: "/admin/orders/processing", name: "Processing", icon: FaCog },
-      { path: "/admin/orders/completed", name: "Completed", icon: FaStar },
-    ],
-  },
-  {
-    path: "/admin/inventory",
     name: "Inventory",
     icon: FaWarehouse,
-    badge: "Low Stock",
-    badgeColor: "red",
+    submenu: [
+      { path: "/admin/inventory", name: "Stock & Alerts", icon: FaClipboardList },
+      { path: "/admin/grn", name: "Goods Received Notes", icon: FaHourglassHalf },
+    ],
   },
   {
     name: "Suppliers",
     icon: FaTruck,
     submenu: [
       { path: "/admin/suppliers", name: "All Suppliers" },
-      { path: "/admin/suppliers/performance", name: "Performance Metrics" },
-      { path: "/admin/suppliers/grn", name: "Goods Received Notes" },
+      { path: "/admin/suppliers/performance", name: "Performance" },
     ],
   },
   {
@@ -91,23 +58,18 @@ const menuItems = [
     submenu: [
       { path: "/admin/customers", name: "All Customers" },
       { path: "/admin/customers/reviews", name: "Reviews & Ratings" },
-      { path: "/admin/customers/wishlist", name: "Wishlists" },
+      { path: "/admin/customers/wishlist", name: "Wishlist Insights" },
     ],
   },
-  {
-    path: "/admin/reports",
-    name: "Reports",
-    icon: FaChartLine,
-    badge: "New",
-    badgeColor: "green",
-  },
+  { path: "/admin/reports", name: "Reports", icon: FaChartLine },
+  { path: "/admin/users", name: "Administrators", icon: FaCog },
 ];
 
 export default function Sidebar({ isOpen, setIsOpen }) {
   const [openMenus, setOpenMenus] = useState({});
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
 
   const toggleSubmenu = (menuName) => {
     setOpenMenus((prev) => ({
@@ -123,7 +85,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
 
   // Check if any submenu item is active
   const isSubmenuActive = (submenuItems) => {
-    return submenuItems?.some((item) => location.pathname === item.path);
+    return submenuItems?.some((item) => location.pathname.startsWith(item.path));
   };
 
   return (
@@ -227,6 +189,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                 // Direct link
                 <NavLink
                   to={item.path}
+                  end={item.exact}
                   className={({ isActive }) => `
                     flex items-center justify-between px-3 py-2.5 rounded-lg
                     transition-all duration-200

@@ -1,34 +1,16 @@
-import axios from 'axios'
+import axios from "axios";
+import { API_BASE_URL } from "./axios";
 
-const shopApi = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api',
-    headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-    },
-})
+const shopApi = axios.create({ baseURL: API_BASE_URL, headers: { Accept: "application/json" } });
+
+const clean = (params = {}) =>
+  Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== ""));
 
 export const shopService = {
-    // Get all items with filters
-    getItems: (params = {}) => {
-        // Remove undefined or empty values
-        const filteredParams = {}
-        Object.keys(params).forEach(key => {
-            if (params[key] !== undefined && params[key] !== '' && params[key] !== null) {
-                filteredParams[key] = params[key]
-            }
-        })
-        console.log('Sending API request with params:', filteredParams)
-        return shopApi.get('/api/shop/items', { params: filteredParams })
-    },
-
-    // Get categories with item counts
-    getCategories: () => {
-        return shopApi.get('/api/shop/categories')
-    },
-
-    // Get single item details
-    getItemDetails: (id) => {
-        return shopApi.get(`/api/shop/item/${id}`)
-    },
-}
+  getItems: (params = {}) => shopApi.get("/api/shop/items", { params: clean(params) }),
+  getCategories: () => shopApi.get("/api/shop/categories"),
+  getBrands: () => shopApi.get("/api/shop/brands"),
+  getItemDetails: (id) => shopApi.get(`/api/shop/item/${id}`),
+  getItemReviews: (id, page = 1) => shopApi.get(`/api/shop/item/${id}/reviews`, { params: { page } }),
+  validateCart: (items) => shopApi.post("/api/shop/cart/validate", { items }),
+};

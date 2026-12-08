@@ -87,10 +87,10 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/faq"
+                  to="/account/orders"
                   className="text-gray-400 hover:text-pink-500 transition"
                 >
-                  FAQ
+                  Track my order
                 </Link>
               </li>
             </ul>

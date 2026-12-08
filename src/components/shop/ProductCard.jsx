@@ -1,89 +1,66 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { FaShoppingCart, FaHeart } from "react-icons/fa";
-import { useCustomerAuth } from "../../context/CustomerAuthContext"; // Fixed import path
+import { Link } from "react-router-dom";
+import { FaShoppingCart, FaHeart, FaRegHeart, FaStar } from "react-icons/fa";
+import { useCustomerAuth } from "../../context/CustomerAuthContext";
+import { getImageUrl } from "../../utils/helpers";
+import { formatMoney } from "../../utils/format";
 
 export default function ProductCard({ product }) {
-  const [isHovered, setIsHovered] = useState(false);
-  const { isAuthenticated, addToCart } = useCustomerAuth();
-  const navigate = useNavigate();
+  const { addToCart, wishlistIds, toggleWishlist } = useCustomerAuth();
+  const imageUrl = getImageUrl(product.image_url);
+  const inWishlist = wishlistIds.includes(product.id);
+  const outOfStock = product.in_stock === false;
 
-  const handleAddToCart = (e) => {
+  const handleAdd = (e) => {
     e.preventDefault();
-    e.stopPropagation();
-
-    if (!isAuthenticated) {
-      // Save the current page to redirect back after login
-      sessionStorage.setItem("redirectAfterLogin", window.location.pathname);
-      navigate("/customer/login");
-    } else {
-      addToCart(product);
-    }
+    addToCart(product, 1);
   };
 
-  const imageUrl = product.image_url
-    ? `http://localhost:8000/storage/${product.image_url}`
-    : null;
+  const handleWish = (e) => {
+    e.preventDefault();
+    toggleWishlist(product);
+  };
 
   return (
-    <div
-      className="group bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <Link
-        to={`/product/${product.id}`}
-        className="block relative overflow-hidden h-64"
-      >
+    <div className="group bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-testid="product-card">
+      <Link to={`/product/${product.id}`} className="block relative overflow-hidden h-60">
         {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt={product.item_name || "Product"}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          />
+          <img src={imageUrl} alt={product.item_name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center">
             <span className="text-gray-400">No Image</span>
           </div>
         )}
-
-        <div
-          className={`absolute inset-0 bg-black/40 flex items-center justify-center gap-3 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}
+        {outOfStock && <span className="absolute top-3 left-3 bg-gray-800/80 text-white text-xs px-2 py-1 rounded-full">Out of stock</span>}
+        <button
+          onClick={handleWish}
+          aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
+          className="absolute top-3 right-3 bg-white/90 text-pink-600 p-2 rounded-full shadow hover:bg-pink-600 hover:text-white transition"
         >
-          <button
-            onClick={handleAddToCart}
-            className="bg-white text-pink-600 p-2 rounded-full hover:bg-pink-600 hover:text-white transition"
-          >
-            <FaShoppingCart size={18} />
-          </button>
-          <button className="bg-white text-pink-600 p-2 rounded-full hover:bg-pink-600 hover:text-white transition">
-            <FaHeart size={18} />
-          </button>
-        </div>
+          {inWishlist ? <FaHeart size={16} /> : <FaRegHeart size={16} />}
+        </button>
       </Link>
 
-      <div className="p-4">
-        {product.category_name && (
-          <span className="text-xs text-pink-600 bg-pink-50 px-2 py-1 rounded-full">
-            {product.category_name}
-          </span>
-        )}
-        <Link to={`/product/${product.id}`}>
-          <h3 className="font-semibold text-gray-800 mt-2 mb-1 hover:text-pink-600 transition line-clamp-2">
-            {product.item_name || "Unnamed Product"}
-          </h3>
-        </Link>
-        <div className="flex items-center justify-between mt-2">
-          <span className="text-xl font-bold text-pink-600">
-            LKR {parseFloat(product.list_price || 0).toLocaleString()}
-          </span>
+      <div className="p-4 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2">
+          {product.category_name && <span className="text-xs text-pink-600 bg-pink-50 px-2 py-1 rounded-full">{product.category_name}</span>}
+          {product.rating ? (
+            <span className="text-xs text-gray-600 flex items-center gap-1"><FaStar className="text-yellow-400" /> {product.rating} ({product.review_count})</span>
+          ) : null}
         </div>
-        <button
-          onClick={handleAddToCart}
-          className="mt-3 w-full bg-gradient-to-r from-pink-500 to-purple-500 text-white py-2 rounded-lg font-medium hover:opacity-90 transition"
-        >
-          Add to Cart
-        </button>
+        <Link to={`/product/${product.id}`}>
+          <h3 className="font-semibold text-gray-800 mt-2 mb-1 hover:text-pink-600 transition line-clamp-2">{product.item_name}</h3>
+        </Link>
+        {product.brand_name && <p className="text-xs text-gray-500">{product.brand_name}</p>}
+        <div className="mt-auto pt-3">
+          <span className="text-lg font-bold text-pink-600">{formatMoney(product.list_price)}</span>
+          <button
+            onClick={handleAdd}
+            disabled={outOfStock}
+            className="mt-3 w-full bg-gradient-to-r from-pink-500 to-purple-500 text-white py-2 rounded-lg font-medium hover:opacity-90 transition disabled:from-gray-300 disabled:to-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          >
+            <FaShoppingCart size={14} /> {outOfStock ? "Out of stock" : "Add to Cart"}
+          </button>
+        </div>
       </div>
     </div>
   );

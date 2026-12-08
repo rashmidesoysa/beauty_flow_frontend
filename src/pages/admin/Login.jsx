@@ -8,7 +8,6 @@ import {
   FaSpinner,
 } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
-import toast from "react-hot-toast";
 
 export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
@@ -128,17 +127,9 @@ export default function AdminLogin() {
             )}
           </button>
         </form>
-        <div className="mt-6 text-center">
-          <p className="text-gray-600">
-            Create New Account?{" "}
-            <Link
-              to="/admin/register"
-              className="text-pink-600 hover:underline font-medium"
-            >
-              Register here
-            </Link>
-          </p>
-        </div>
+        <p className="mt-6 text-center text-sm text-gray-500">
+          Need an account? Ask an existing administrator to create one for you.
+        </p>
       </div>
     </div>
   );

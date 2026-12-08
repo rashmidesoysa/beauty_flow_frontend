@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
-import { FaBars, FaBell, FaUserCircle, FaSignOutAlt, FaUser, FaCog, FaChevronDown } from 'react-icons/fa'
+import { FaBars, FaUserCircle, FaSignOutAlt, FaUser, FaChevronDown } from 'react-icons/fa'
 import { useAuth } from '../../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
+import NotificationBell from './NotificationBell'
 
 export default function Header({ toggleSidebar }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -41,12 +42,7 @@ export default function Header({ toggleSidebar }) {
       </div>
       
       <div className="flex items-center gap-4">
-        <button className="relative text-white hover:text-pink-200">
-          <FaBell size={20} />
-          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
-            3
-          </span>
-        </button>
+        <NotificationBell />
         
         <div className="relative" ref={dropdownRef}>
           <button 
@@ -65,13 +61,9 @@ export default function Header({ toggleSidebar }) {
                 <p className="text-xs text-gray-500">{user?.email}</p>
               </div>
               <div className="py-2">
-                <button className="w-full px-4 py-2 text-left text-gray-700 hover:bg-gray-50 flex items-center gap-3">
+                <button onClick={() => { setIsDropdownOpen(false); navigate('/admin/users') }} className="w-full px-4 py-2 text-left text-gray-700 hover:bg-gray-50 flex items-center gap-3">
                   <FaUser size={14} />
-                  <span>Profile</span>
-                </button>
-                <button className="w-full px-4 py-2 text-left text-gray-700 hover:bg-gray-50 flex items-center gap-3">
-                  <FaCog size={14} />
-                  <span>Settings</span>
+                  <span>Administrators</span>
                 </button>
                 <div className="border-t my-1"></div>
                 <button 

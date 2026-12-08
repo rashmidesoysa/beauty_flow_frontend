@@ -40,6 +40,12 @@ export default function CustomerRegister() {
     setLoading(true);
     setErrors({});
 
+    if (formData.password.length < 8 || !/[A-Za-z]/.test(formData.password) || !/\d/.test(formData.password)) {
+      setErrors({ password: ["Password must be at least 8 characters and contain letters and numbers."] });
+      setLoading(false);
+      return;
+    }
+
     if (formData.password !== formData.password_confirmation) {
       setErrors({ password_confirmation: ["Passwords do not match"] });
       setLoading(false);
@@ -49,9 +55,9 @@ export default function CustomerRegister() {
     const result = await register(formData);
 
     if (result.success) {
-      setTimeout(() => {
-        navigate(from, { replace: true });
-      }, 1000);
+      navigate(from, { replace: true });
+    } else {
+      setErrors(result.errors || {});
     }
     setLoading(false);
   };
@@ -236,6 +242,16 @@ export default function CustomerRegister() {
               </p>
             )}
           </div>
+
+          {Object.keys(errors).filter((k) => k !== "password_confirmation").length > 0 && (
+            <ul className="rounded-lg bg-red-50 text-red-700 p-3 text-sm list-disc pl-6" role="alert">
+              {Object.entries(errors)
+                .filter(([k]) => k !== "password_confirmation")
+                .map(([k, v]) => (
+                  <li key={k}>{Array.isArray(v) ? v[0] : v}</li>
+                ))}
+            </ul>
+          )}
 
           <button
             type="submit"

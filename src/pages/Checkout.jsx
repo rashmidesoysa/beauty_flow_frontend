@@ -1,138 +1,143 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+import { FaMoneyBillWave, FaLock } from "react-icons/fa";
+import { useCustomerAuth } from "../context/CustomerAuthContext";
+import { customerApi } from "../api/customer";
+import { shopService } from "../api/shop";
+import { formatMoney } from "../utils/format";
+import { validateShipping } from "../utils/validation";
+import { errorMessage, fieldErrors } from "../utils/errors";
+import { Field, inputClass } from "../components/ui/Kit";
 
 export default function Checkout() {
-  const cartItems = [
-    { id: 1, name: "Luxury Lipstick Set", price: 49.99, quantity: 2 },
-    { id: 2, name: "Organic Face Cream", price: 39.99, quantity: 1 },
-  ];
+  const { cart, user, clearCart, syncCartWithServer } = useCustomerAuth();
+  const navigate = useNavigate();
+  const c = user?.customer || {};
+  const [form, setForm] = useState({
+    name: user?.name || "",
+    phone: c.phone || "",
+    address: c.address || "",
+    city: c.city || "",
+    postal_code: c.postal_code || "",
+    notes: "",
+  });
+  const [errors, setErrors] = useState({});
+  const [quote, setQuote] = useState(null);
+  const [placing, setPlacing] = useState(false);
 
-  const subtotal = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  useEffect(() => {
+    if (!cart.length) return;
+    shopService
+      .validateCart(cart.map((l) => ({ item_id: l.id, quantity: l.quantity })))
+      .then(({ data }) => {
+        setQuote(data.data);
+        syncCartWithServer(data.data.lines);
+      })
+      .catch(() => setQuote(null));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const shipping = 5.99;
-  const total = subtotal + shipping;
+  if (!cart.length && !placing) return <Navigate to="/cart" replace />;
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const v = validateShipping(form);
+    setErrors(v);
+    if (Object.keys(v).length) return;
+
+    setPlacing(true);
+    try {
+      const { notes, ...shipping } = form;
+      const { data } = await customerApi.placeOrder({
+        items: cart.map((l) => ({ item_id: l.id, quantity: l.quantity })),
+        shipping,
+        notes: notes || null,
+        payment_method: "COD",
+      });
+      clearCart();
+      toast.success("Order placed! We've e-mailed your confirmation.");
+      navigate(`/account/orders/${data.data.order_number}`, { replace: true, state: { justPlaced: true } });
+    } catch (error) {
+      const problems = error.response?.data?.context?.problems;
+      if (problems?.length) {
+        toast.error(problems[0].message);
+        navigate("/cart");
+      } else {
+        const fe = fieldErrors(error);
+        setErrors(Object.fromEntries(Object.entries(fe).map(([k, v]) => [k.replace("shipping.", ""), v])));
+        toast.error(errorMessage(error, "Could not place your order."));
+      }
+      setPlacing(false);
+    }
+  };
+
+  const subtotal = quote?.subtotal ?? cart.reduce((t, l) => t + Number(l.list_price) * l.quantity, 0);
+  const shipping = quote?.shipping_fee ?? 0;
+  const total = quote?.total ?? subtotal;
 
   return (
     <div className="pt-24 pb-16 bg-gray-50 min-h-screen">
       <div className="container mx-auto px-4">
-
-        <h1 className="text-3xl font-bold text-gray-800 mb-8">
-          Checkout
-        </h1>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-          {/* LEFT - FORM */}
-          <div className="lg:col-span-2 bg-white rounded-lg shadow-sm p-6">
-
-            <h2 className="text-xl font-semibold mb-6">
-              Billing Details
-            </h2>
-
-            {/* Name */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              <input
-                className="border p-3 rounded"
-                placeholder="First Name"
-              />
-              <input
-                className="border p-3 rounded"
-                placeholder="Last Name"
-              />
+        <h1 className="text-3xl font-bold text-gray-800 mb-8">Checkout</h1>
+        <form onSubmit={submit} noValidate className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 bg-white rounded-lg shadow-sm p-6 space-y-4">
+            <h2 className="text-xl font-semibold">Delivery details</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Field label="Full name" htmlFor="name" error={errors.name} required>
+                <input id="name" className={inputClass} value={form.name} onChange={set("name")} autoComplete="name" />
+              </Field>
+              <Field label="Phone number" htmlFor="phone" error={errors.phone} required>
+                <input id="phone" className={inputClass} value={form.phone} onChange={set("phone")} autoComplete="tel" placeholder="07X XXX XXXX" />
+              </Field>
             </div>
-
-            {/* Contact */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              <input
-                className="border p-3 rounded"
-                placeholder="Email"
-              />
-              <input
-                className="border p-3 rounded"
-                placeholder="Phone Number"
-              />
+            <Field label="Street address" htmlFor="address" error={errors.address} required>
+              <input id="address" className={inputClass} value={form.address} onChange={set("address")} autoComplete="street-address" />
+            </Field>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Field label="City" htmlFor="city" error={errors.city} required>
+                <input id="city" className={inputClass} value={form.city} onChange={set("city")} autoComplete="address-level2" />
+              </Field>
+              <Field label="Postal code" htmlFor="postal_code" error={errors.postal_code}>
+                <input id="postal_code" className={inputClass} value={form.postal_code} onChange={set("postal_code")} autoComplete="postal-code" />
+              </Field>
             </div>
+            <Field label="Order notes (optional)" htmlFor="notes">
+              <textarea id="notes" rows={2} maxLength={500} className={inputClass} value={form.notes} onChange={set("notes")} placeholder="e.g. call before delivery" />
+            </Field>
 
-            {/* Address */}
-            <input
-              className="border p-3 rounded w-full mb-4"
-              placeholder="Street Address"
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-              <input className="border p-3 rounded" placeholder="City" />
-              <input className="border p-3 rounded" placeholder="State" />
-              <input className="border p-3 rounded" placeholder="ZIP" />
-            </div>
-
-            {/* Payment */}
-            <h2 className="text-xl font-semibold mb-4 mt-6">
-              Payment Method
-            </h2>
-
-            <label className="flex items-center gap-2 mb-2">
-              <input type="radio" name="payment" />
-              Cash on Delivery
-            </label>
-
-            <label className="flex items-center gap-2 mb-4">
-              <input type="radio" name="payment" />
-              Card Payment
-            </label>
-
-            {/* Place Order */}
-            <button className="w-full bg-pink-600 text-white py-3 rounded-lg font-semibold hover:bg-pink-700">
-              Place Order
-            </button>
-          </div>
-
-          {/* RIGHT - ORDER SUMMARY */}
-          <div className="bg-white rounded-lg shadow-sm p-6 h-fit">
-
-            <h2 className="text-xl font-semibold mb-4">
-              Order Summary
-            </h2>
-
-            {cartItems.map((item) => (
-              <div key={item.id} className="flex justify-between mb-2 text-sm">
-                <span>
-                  {item.name} × {item.quantity}
-                </span>
-                <span>
-                  {(item.price * item.quantity).toFixed(2)}
-                </span>
+            <h2 className="text-xl font-semibold pt-2">Payment method</h2>
+            <div className="flex items-center gap-3 border-2 border-pink-500 bg-pink-50 rounded-lg p-4">
+              <FaMoneyBillWave className="text-pink-600 text-xl" />
+              <div>
+                <p className="font-semibold text-gray-800">Cash on Delivery</p>
+                <p className="text-sm text-gray-600">Pay in cash when your order arrives.</p>
               </div>
-            ))}
-
-            <hr className="my-4" />
-
-            <div className="flex justify-between mb-2">
-              <span>Subtotal</span>
-              <span>{subtotal.toFixed(2)}</span>
             </div>
-
-            <div className="flex justify-between mb-2">
-              <span>Shipping</span>
-              <span>{shipping.toFixed(2)}</span>
-            </div>
-
-            <div className="flex justify-between font-bold text-lg mt-3">
-              <span>Total</span>
-              <span className="text-pink-600">
-                {total.toFixed(2)}
-              </span>
-            </div>
-
-            <Link to="/cart">
-              <p className="text-pink-600 text-sm mt-4 hover:underline">
-                ← Back to Cart
-              </p>
-            </Link>
-
           </div>
-        </div>
+
+          <div className="bg-white rounded-lg shadow-sm p-6 h-fit">
+            <h2 className="text-xl font-semibold mb-4">Order summary</h2>
+            <ul className="space-y-2 text-sm">
+              {cart.map((l) => (
+                <li key={l.id} className="flex justify-between gap-2">
+                  <span className="text-gray-700">{l.item_name} × {l.quantity}</span>
+                  <span>{formatMoney(Number(l.list_price) * l.quantity)}</span>
+                </li>
+              ))}
+            </ul>
+            <hr className="my-4" />
+            <div className="flex justify-between mb-2"><span>Subtotal</span><span>{formatMoney(subtotal)}</span></div>
+            <div className="flex justify-between mb-2"><span>Shipping</span><span>{quote && shipping === 0 ? "Free" : formatMoney(shipping)}</span></div>
+            <div className="flex justify-between font-bold text-lg mt-3"><span>Total payable</span><span className="text-pink-600" data-testid="checkout-total">{formatMoney(total)}</span></div>
+            <button type="submit" disabled={placing} className="mt-6 w-full bg-pink-600 text-white py-3 rounded-lg font-semibold hover:bg-pink-700 disabled:bg-gray-300 flex items-center justify-center gap-2">
+              <FaLock size={14} /> {placing ? "Placing order…" : "Place order"}
+            </button>
+            <Link to="/cart" className="block text-pink-600 text-sm mt-4 hover:underline">← Back to cart</Link>
+          </div>
+        </form>
       </div>
     </div>
   );

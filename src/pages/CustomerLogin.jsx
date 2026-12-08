@@ -20,6 +20,7 @@ export default function CustomerLogin() {
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
+  const verified = new URLSearchParams(location.search).get("verified");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -48,6 +49,12 @@ export default function CustomerLogin() {
           <p className="text-gray-500 mt-2">Welcome back!</p>
         </div>
 
+        {verified === "1" && (
+          <p className="mb-4 rounded-lg bg-green-50 text-green-700 p-3 text-sm" role="status">Your e-mail is verified. Please log in.</p>
+        )}
+        {verified === "invalid" && (
+          <p className="mb-4 rounded-lg bg-red-50 text-red-700 p-3 text-sm" role="alert">That verification link is invalid or has expired. Log in and request a new one from your profile.</p>
+        )}
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label className="block text-gray-700 mb-2">Email</label>

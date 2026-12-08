@@ -21,6 +21,8 @@ export default function SupplierModal({
     Taxcode: "",
     currentBalance: "",
     remarks: "",
+    lead_time_days: "",
+    payment_terms: "",
   });
   const [errors, setErrors] = useState({});
 
@@ -36,6 +38,8 @@ export default function SupplierModal({
         Taxcode: supplier.Taxcode || "",
         currentBalance: supplier.currentBalance || "",
         remarks: supplier.remarks || "",
+        lead_time_days: supplier.lead_time_days ?? "",
+        payment_terms: supplier.payment_terms || "",
       });
     } else {
       setFormData({
@@ -48,6 +52,8 @@ export default function SupplierModal({
         Taxcode: "",
         currentBalance: "",
         remarks: "",
+        lead_time_days: "",
+        payment_terms: "",
       });
     }
     setErrors({});
@@ -57,13 +63,14 @@ export default function SupplierModal({
     e.preventDefault();
     setLoading(true);
     setErrors({});
+    const payload = { ...formData, lead_time_days: formData.lead_time_days === "" ? null : Number(formData.lead_time_days), payment_terms: formData.payment_terms || null };
 
     try {
       if (mode === "add") {
-        await supplierApi.create(formData);
+        await supplierApi.create(payload);
         await showAlert.success("Success", "Supplier created successfully");
       } else {
-        await supplierApi.update(supplier.id, formData);
+        await supplierApi.update(supplier.id, payload);
         await showAlert.success("Success", "Supplier updated successfully");
       }
       onSuccess();
@@ -229,6 +236,18 @@ export default function SupplierModal({
                   }
                   className="w-full px-3 py-2 border rounded-lg"
                 />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="lead_time_days" className="block text-gray-700 mb-1 font-medium">Lead time (days)</label>
+                  <input id="lead_time_days" type="number" min="0" max="365" value={formData.lead_time_days} onChange={(e) => setFormData({ ...formData, lead_time_days: e.target.value })} className="w-full px-3 py-2 border rounded-lg" />
+                  {errors.lead_time_days && <p className="text-red-500 text-sm mt-1">{errors.lead_time_days[0]}</p>}
+                </div>
+                <div>
+                  <label htmlFor="payment_terms" className="block text-gray-700 mb-1 font-medium">Payment terms</label>
+                  <input id="payment_terms" type="text" maxLength={100} placeholder="e.g. Net 30" value={formData.payment_terms} onChange={(e) => setFormData({ ...formData, payment_terms: e.target.value })} className="w-full px-3 py-2 border rounded-lg" />
+                  {errors.payment_terms && <p className="text-red-500 text-sm mt-1">{errors.payment_terms[0]}</p>}
+                </div>
               </div>
               <div>
                 <label className="block text-gray-700 mb-1 font-medium">

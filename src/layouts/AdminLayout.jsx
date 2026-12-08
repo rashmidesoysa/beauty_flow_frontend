@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Spinner } from "../components/ui/Kit";
+import { Suspense, useState } from "react";
 import { Outlet, Navigate } from "react-router-dom";
 import Sidebar from "../components/admin/Sidebar";
 import Header from "../components/admin/Header";
@@ -25,7 +26,9 @@ export default function AdminLayout() {
         <Header toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
 
         <main className="flex-1 overflow-y-auto p-4 md:p-6">
-          <Outlet />
+          <Suspense fallback={<Spinner />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
