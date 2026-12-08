@@ -12,7 +12,13 @@ export default async function globalSetup() {
   const info = run("tinker", "--execute=echo DB::connection()->getDatabaseName();");
   if (!info.trim().endsWith(E2E_ENV.DB_DATABASE)) throw new Error(`Backend resolved database "${info.trim()}", expected ${E2E_ENV.DB_DATABASE}. Aborting.`);
 
-  run("migrate:fresh", "--force");
+  // Dropping tables can briefly fail while the API server holds a connection; retry once.
+  try {
+    run("migrate:fresh", "--force");
+  } catch {
+    await new Promise((r) => setTimeout(r, 2000));
+    run("migrate:fresh", "--force");
+  }
   run("db:seed", "--class=DemoDataSeeder", "--force");
 
   // Sanity check that the running API is serving the E2E data.
