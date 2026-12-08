@@ -27,6 +27,11 @@ export default defineConfig([
     },
   },
   {
+    // Node-side tooling (Playwright, Vite/Vitest config).
+    files: ['e2e/**/*.js', '*.config.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     // Router config and context modules export hooks/config alongside components.
     files: ['src/routes/**/*.jsx', 'src/context/**/*.jsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
