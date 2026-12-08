@@ -89,16 +89,9 @@ export default function SuppliersList() {
     const currentStatus = supplier.is_active ? "active" : "inactive";
     const newStatus = currentStatus === "active" ? "inactive" : "active";
 
-    console.log("Toggling status:", {
-      id: supplier.id,
-      currentStatus,
-      newStatus,
-      isActive: supplier.is_active,
-    });
 
     try {
-      const response = await supplierApi.updateStatus(supplier.id, newStatus);
-      console.log("Status update response:", response.data);
+      await supplierApi.updateStatus(supplier.id, newStatus);
 
       await showAlert.success(
         "Status Updated",

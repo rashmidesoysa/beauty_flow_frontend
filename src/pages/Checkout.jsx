@@ -24,19 +24,28 @@ export default function Checkout() {
   });
   const [errors, setErrors] = useState({});
   const [quote, setQuote] = useState(null);
+  const [quoteFailed, setQuoteFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [placing, setPlacing] = useState(false);
 
+  // The server quote (prices, shipping, stock) is required before an order can be placed.
   useEffect(() => {
     if (!cart.length) return;
+    let alive = true;
     shopService
       .validateCart(cart.map((l) => ({ item_id: l.id, quantity: l.quantity })))
       .then(({ data }) => {
+        if (!alive) return;
         setQuote(data.data);
+        setQuoteFailed(false);
         syncCartWithServer(data.data.lines);
       })
-      .catch(() => setQuote(null));
+      .catch(() => alive && setQuoteFailed(true));
+    return () => {
+      alive = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [attempt]);
 
   if (!cart.length && !placing) return <Navigate to="/cart" replace />;
 
@@ -130,10 +139,21 @@ export default function Checkout() {
             </ul>
             <hr className="my-4" />
             <div className="flex justify-between mb-2"><span>Subtotal</span><span>{formatMoney(subtotal)}</span></div>
-            <div className="flex justify-between mb-2"><span>Shipping</span><span>{quote && shipping === 0 ? "Free" : formatMoney(shipping)}</span></div>
+            <div className="flex justify-between mb-2"><span>Shipping</span><span>{!quote ? "…" : shipping === 0 ? "Free" : formatMoney(shipping)}</span></div>
             <div className="flex justify-between font-bold text-lg mt-3"><span>Total payable</span><span className="text-pink-600" data-testid="checkout-total">{formatMoney(total)}</span></div>
-            <button type="submit" disabled={placing} className="mt-6 w-full bg-pink-600 text-white py-3 rounded-lg font-semibold hover:bg-pink-700 disabled:bg-gray-300 flex items-center justify-center gap-2">
-              <FaLock size={14} /> {placing ? "Placing order…" : "Place order"}
+            {quote?.problems?.length > 0 && (
+              <p className="mt-4 text-sm text-red-600" role="alert">
+                {quote.problems[0].message} <Link to="/cart" className="underline font-semibold">Review your cart</Link>
+              </p>
+            )}
+            {quoteFailed && (
+              <p className="mt-4 text-sm text-red-600" role="alert">
+                We couldn't confirm prices and stock.{" "}
+                <button type="button" className="underline font-semibold" onClick={() => { setQuoteFailed(false); setAttempt((n) => n + 1); }}>Try again</button>
+              </p>
+            )}
+            <button type="submit" disabled={placing || !quote || quote.problems?.length > 0} className="mt-6 w-full bg-pink-600 text-white py-3 rounded-lg font-semibold hover:bg-pink-700 disabled:bg-gray-300 flex items-center justify-center gap-2">
+              <FaLock size={14} /> {placing ? "Placing order…" : !quote && !quoteFailed ? "Checking availability…" : "Place order"}
             </button>
             <Link to="/cart" className="block text-pink-600 text-sm mt-4 hover:underline">← Back to cart</Link>
           </div>

@@ -29,7 +29,6 @@ export default function SubCategoriesList() {
     try {
       setLoading(true);
       const response = await subcategoryApi.getAll();
-      console.log("API Response:", response.data);
       // Extract the data array from the response
       const data = response.data.data || response.data;
       setSubCategories(data);

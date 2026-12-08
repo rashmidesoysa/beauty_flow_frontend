@@ -7,14 +7,10 @@ import { useAuth } from "../context/AuthContext";
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { isAuthenticated, user } = useAuth();
-
-  console.log("AdminLayout - isAuthenticated:", isAuthenticated);
-  console.log("AdminLayout - user:", user);
+  const { isAuthenticated } = useAuth();
 
   // Double-check authentication
   if (!isAuthenticated) {
-    console.log("Not authenticated in AdminLayout, redirecting");
     return <Navigate to="/admin/login" replace />;
   }
 

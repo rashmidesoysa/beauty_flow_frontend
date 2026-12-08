@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   FaEnvelope,
   FaLock,
@@ -19,6 +19,7 @@ export default function AdminLogin() {
   const [serverError, setServerError] = useState(null);
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,16 +27,10 @@ export default function AdminLogin() {
     setLoading(true);
     setServerError(null);
 
-    console.log("Submitting login for:", formData.email);
-
     const result = await login(formData);
-    console.log("Login result:", result);
 
     if (result.success) {
-      console.log("Login successful, redirecting...");
-      setTimeout(() => {
-        navigate("/admin", { replace: true });
-      }, 500);
+      navigate(location.state?.from?.pathname || "/admin", { replace: true });
     } else {
       setServerError(result.error || "Invalid email or password");
       setLoading(false);

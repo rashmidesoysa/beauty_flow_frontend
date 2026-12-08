@@ -1,18 +1,56 @@
-# React + Vite
+# Beauty Flow: storefront and admin back office
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 single-page app for the Beauty Flow cosmetics shop. It talks to the Laravel API in `../beauty_flow_backend_api`. Architecture diagrams live in [`../beauty_flow_backend_api/docs/ARCHITECTURE.md`](../beauty_flow_backend_api/docs/ARCHITECTURE.md).
 
-Currently, two official plugins are available:
+## What's inside
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Area | Screens |
+|---|---|
+| Storefront | Home, Shop (search, category/brand/price/stock filters, sort, pagination), Product detail (stock status, reviews), Cart (server price and stock check), Checkout (cash on delivery) |
+| Customer account | Orders with progress timeline and cancel, Wishlist, Profile, Change password, E-mail verification |
+| Admin | Dashboard, Items, Categories, Subcategories, Brands, Suppliers, Supplier performance, Orders workflow, Inventory (stock, batches, alerts, movement ledger, adjustments), Goods received notes, Customers, Reviews moderation, Wishlist insights, Reports with CSV export, Administrators, Notifications |
 
-## React Compiler
+## Setup
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+```bash
+npm install
+cp .env.example .env    # set VITE_API_URL to the API address
+npm run dev             # http://localhost:5173
+```
 
-Note: This will impact Vite dev & build performances.
+| Variable | Default | Meaning |
+|---|---|---|
+| `VITE_API_URL` | `http://localhost:8000` | Laravel API base URL |
+| `VITE_API_TIMEOUT` | `30000` | Request timeout in ms |
+| `VITE_CURRENCY` | `LKR` | Currency label for prices |
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Vite dev server |
+| `npm run build` | Production build into `dist/` |
+| `npm run lint` | ESLint |
+| `npm test` | Vitest component and unit tests (jsdom) |
+| `npm run test:e2e` | Playwright end-to-end tests against the real API |
+
+### End-to-end tests
+
+`npm run test:e2e` starts the API with PHP's built-in server on port 8001 using the dedicated `BEAUTYFLOW_E2E` database, starts Vite on port 5174, resets that database with `migrate:fresh` and the `DemoDataSeeder`, then drives installed Google Chrome (`PW_CHANNEL=msedge` to use Edge). The setup refuses to run unless the backend resolves a database whose name ends in `_E2E`, so the development database is never touched.
+
+Requirements: the backend's `composer install` done, SQL Server reachable with the credentials in the backend `.env`, and an empty `BEAUTYFLOW_E2E` database created once.
+
+## Project layout
+
+```
+src/
+  api/          axios clients (admin token, customer token) and endpoint modules
+  components/   layout pieces, ProtectedRoute guards, ui/Kit shared UI
+  context/      AuthContext (admin), CustomerAuthContext (customer session, cart, wishlist)
+  features/     account/* and admin/* screens
+  hooks/        useAsync
+  pages/        storefront pages
+  routes/       router (admin screens are lazy-loaded)
+  utils/        formatting, errors, validation, downloads
+e2e/            Playwright specs
+```
