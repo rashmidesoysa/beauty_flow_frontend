@@ -4,7 +4,7 @@ export default function StatCard({ title, value, icon: Icon, color }) {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-gray-500 text-sm uppercase tracking-wide">{title}</p>
-          <p className="text-2xl md:text-3xl font-bold text-gray-800 mt-2">
+          <p className="text-2xl md:text-4xl font-semibold text-gray-900 mt-2">
             {value}
           </p>
         </div>

@@ -21,44 +21,50 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <div className="group bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col" data-testid="product-card">
-      <Link to={`/product/${product.id}`} className="block relative overflow-hidden h-60">
+    <div className="group flex flex-col" data-testid="product-card">
+      <Link to={`/product/${product.id}`} className="block relative overflow-hidden rounded-[1.75rem] bg-blush aspect-[4/5] shadow-soft">
         {imageUrl ? (
-          <img src={imageUrl} alt={product.item_name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <img src={imageUrl} alt={product.item_name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center">
-            <span className="text-gray-400">No Image</span>
+          <div className="w-full h-full bg-gradient-to-br from-blush via-pink-100 to-purple-100 flex flex-col items-center justify-center gap-2">
+            <span className="w-24 h-24 rounded-full bg-white/70 ring-1 ring-white flex items-center justify-center font-display text-5xl italic text-pink-500 transition-transform duration-700 group-hover:scale-110">
+              {product.item_name?.charAt(0)}
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-pink-400">Beauty Flow</span>
           </div>
         )}
-        {outOfStock && <span className="absolute top-3 left-3 bg-gray-800/80 text-white text-xs px-2 py-1 rounded-full">Out of stock</span>}
+        {outOfStock && <span className="absolute top-4 left-4 bg-white/90 text-gray-800 text-[10px] uppercase tracking-[0.18em] px-3 py-1.5 rounded-full">Out of stock</span>}
         <button
           onClick={handleWish}
           aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
-          className="absolute top-3 right-3 bg-white/90 text-pink-600 p-2 rounded-full shadow hover:bg-pink-600 hover:text-white transition"
+          className={`absolute top-3.5 right-3.5 w-9 h-9 flex items-center justify-center rounded-full shadow-soft transition ${inWishlist ? "bg-pink-600 text-white" : "bg-white/90 text-pink-600 hover:bg-pink-600 hover:text-white"}`}
         >
-          {inWishlist ? <FaHeart size={16} /> : <FaRegHeart size={16} />}
+          {inWishlist ? <FaHeart size={14} /> : <FaRegHeart size={14} />}
         </button>
+        <div className="absolute inset-x-3 bottom-3 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-within:opacity-100 focus-within:translate-y-0 transition duration-300 hidden md:block">
+          <span className="block text-center bg-white/90 backdrop-blur text-gray-800 text-[11px] uppercase tracking-[0.2em] py-2.5 rounded-full">Quick view</span>
+        </div>
       </Link>
 
-      <div className="p-4 flex flex-col flex-1">
-        <div className="flex items-center justify-between gap-2">
-          {product.category_name && <span className="text-xs text-pink-600 bg-pink-50 px-2 py-1 rounded-full">{product.category_name}</span>}
+      <div className="pt-4 px-1 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em]">
+          <span className="text-gray-500 truncate">{product.brand_name || product.category_name}</span>
           {product.rating ? (
-            <span className="text-xs text-gray-600 flex items-center gap-1"><FaStar className="text-yellow-400" /> {product.rating} ({product.review_count})</span>
+            <span className="text-gray-600 flex items-center gap-1 normal-case tracking-normal"><FaStar className="text-gold" /> {product.rating} <span className="text-gray-400">({product.review_count})</span></span>
           ) : null}
         </div>
         <Link to={`/product/${product.id}`}>
-          <h3 className="font-semibold text-gray-800 mt-2 mb-1 hover:text-pink-600 transition line-clamp-2">{product.item_name}</h3>
+          <h3 className="font-display text-xl font-semibold text-gray-900 mt-1 leading-snug hover:text-pink-700 transition line-clamp-2">{product.item_name}</h3>
         </Link>
-        {product.brand_name && <p className="text-xs text-gray-500">{product.brand_name}</p>}
-        <div className="mt-auto pt-3">
-          <span className="text-lg font-bold text-pink-600">{formatMoney(product.list_price)}</span>
+        {product.category_name && product.brand_name && <p className="text-xs text-pink-600 mt-0.5">{product.category_name}</p>}
+        <div className="mt-auto pt-3 flex items-center justify-between gap-3">
+          <span className="text-base font-medium text-gray-900">{formatMoney(product.list_price)}</span>
           <button
             onClick={handleAdd}
             disabled={outOfStock}
-            className="mt-3 w-full bg-gradient-to-r from-pink-500 to-purple-500 text-white py-2 rounded-lg font-medium hover:opacity-90 transition disabled:from-gray-300 disabled:to-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="inline-flex items-center gap-2 bg-ink text-white text-[11px] uppercase tracking-[0.16em] pl-3.5 pr-4 py-2.5 rounded-full hover:bg-purple-800 transition disabled:bg-gray-200 disabled:text-gray-500 disabled:cursor-not-allowed"
           >
-            <FaShoppingCart size={14} /> {outOfStock ? "Out of stock" : "Add to Cart"}
+            <FaShoppingCart size={11} /> {outOfStock ? "Out of stock" : "Add to Cart"}
           </button>
         </div>
       </div>

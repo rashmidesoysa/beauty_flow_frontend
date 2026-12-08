@@ -77,23 +77,23 @@ export default function Shop() {
   const sidebar = (
     <div className="space-y-6">
       <div>
-        <h3 className="font-semibold text-gray-800 mb-3">Category</h3>
+        <h3 className="text-[11px] uppercase tracking-[0.22em] text-gray-900 mb-3">Category</h3>
         <ul className="space-y-1 text-sm">
           <li>
-            <button onClick={() => setFilter("category", "")} className={`w-full text-left px-3 py-1.5 rounded-lg ${!filters.category ? "bg-pink-50 text-pink-600 font-medium" : "hover:bg-gray-50"}`}>All products</button>
+            <button onClick={() => setFilter("category", "")} className={`w-full text-left px-3 py-2 rounded-full transition ${!filters.category ? "bg-ink text-white" : "hover:bg-blush"}`}>All products</button>
           </li>
           {categories.map((c) => (
             <li key={c.id}>
-              <button onClick={() => setFilter("category", String(c.id))} className={`w-full flex justify-between px-3 py-1.5 rounded-lg ${filters.category === String(c.id) ? "bg-pink-50 text-pink-600 font-medium" : "hover:bg-gray-50"}`}>
+              <button onClick={() => setFilter("category", String(c.id))} className={`w-full flex justify-between px-3 py-2 rounded-full transition ${filters.category === String(c.id) ? "bg-ink text-white" : "hover:bg-blush"}`}>
                 <span>{c.name}</span>
-                <span className="text-gray-400">{c.items_count}</span>
+                <span className="opacity-60">{c.items_count}</span>
               </button>
             </li>
           ))}
         </ul>
       </div>
       <div>
-        <label htmlFor="brand" className="font-semibold text-gray-800 mb-3 block">Brand</label>
+        <label htmlFor="brand" className="text-[11px] uppercase tracking-[0.22em] text-gray-900 mb-3 block">Brand</label>
         <select id="brand" className={inputClass} value={filters.brand} onChange={(e) => setFilter("brand", e.target.value)}>
           <option value="">All brands</option>
           {brands.map((b) => (
@@ -102,7 +102,7 @@ export default function Shop() {
         </select>
       </div>
       <div>
-        <h3 className="font-semibold text-gray-800 mb-3">Price range</h3>
+        <h3 className="text-[11px] uppercase tracking-[0.22em] text-gray-900 mb-3">Price range</h3>
         <form
           className="flex gap-2"
           onSubmit={(e) => {
@@ -116,7 +116,7 @@ export default function Shop() {
         >
           <input name="min_price" type="number" min="0" defaultValue={filters.min_price} placeholder="Min" aria-label="Minimum price" className={inputClass} />
           <input name="max_price" type="number" min="0" defaultValue={filters.max_price} placeholder="Max" aria-label="Maximum price" className={inputClass} />
-          <button className="px-3 bg-pink-600 text-white rounded-lg">Go</button>
+          <button className="px-4 bg-ink text-white rounded-full text-sm hover:bg-purple-800">Go</button>
         </form>
       </div>
       <label className="flex items-center gap-2 text-sm text-gray-700">
@@ -127,12 +127,13 @@ export default function Shop() {
   );
 
   return (
-    <div className="pt-24 pb-16 bg-gray-50 min-h-screen">
+    <div className="pt-36 pb-20 bg-cream min-h-screen">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-3xl font-bold text-gray-800">Shop</h1>
-            <p className="text-gray-500">{meta ? `${meta.total} products` : "Discover our beauty collection"}</p>
+            <p className="eyebrow mb-2">The collection</p>
+            <h1 className="text-5xl font-semibold text-ink">Shop</h1>
+            <p className="text-gray-500 mt-1 font-light">{meta ? `${meta.total} beautiful products` : "Discover our beauty collection"}</p>
           </div>
           <div className="flex gap-2">
             <form
@@ -149,14 +150,14 @@ export default function Shop() {
                 <option key={s.value} value={s.value}>{s.label}</option>
               ))}
             </select>
-            <button className="md:hidden px-3 border rounded-lg" onClick={() => setShowFilters(true)} aria-label="Show filters"><FaFilter /></button>
+            <button className="md:hidden px-3.5 border border-gray-200 bg-white rounded-full" onClick={() => setShowFilters(true)} aria-label="Show filters"><FaFilter /></button>
           </div>
         </div>
 
         {active.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">
             {active.map((f) => (
-              <button key={f.key} onClick={() => setFilter(f.key, "")} className="flex items-center gap-2 bg-pink-100 text-pink-700 text-sm px-3 py-1 rounded-full">
+              <button key={f.key} onClick={() => setFilter(f.key, "")} className="flex items-center gap-2 bg-blush text-pink-800 text-sm px-3.5 py-1.5 rounded-full border border-pink-200">
                 {f.label} <FaTimes size={10} />
               </button>
             ))}
@@ -165,7 +166,7 @@ export default function Shop() {
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <aside className="hidden md:block bg-white rounded-xl shadow-sm p-5 h-fit">{sidebar}</aside>
+          <aside className="hidden md:block bg-white rounded-3xl shadow-soft border border-gray-100 p-6 h-fit sticky top-28">{sidebar}</aside>
           <section className="md:col-span-3">
             {loading ? (
               <Spinner />
@@ -175,7 +176,7 @@ export default function Shop() {
               <EmptyState title="No products found" message="Try a different search or clear your filters." />
             ) : (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
                   {items.map((p) => (
                     <ProductCard key={p.id} product={p} />
                   ))}

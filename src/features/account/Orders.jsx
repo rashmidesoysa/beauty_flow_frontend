@@ -13,7 +13,7 @@ export default function Orders() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-4">My orders</h1>
+      <h1 className="text-3xl font-semibold text-gray-900 mb-4">My orders</h1>
       {state.loading ? (
         <Spinner />
       ) : state.error ? (
@@ -21,9 +21,9 @@ export default function Orders() {
       ) : state.data.length === 0 ? (
         <EmptyState title="No orders yet" message="When you place an order it will show up here." action={<Link to="/shop" className="text-pink-600 font-semibold">Start shopping</Link>} />
       ) : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600">
+            <thead className="bg-blush/50 text-left text-[11px] uppercase tracking-[0.16em] text-gray-600">
               <tr>
                 <th className="p-3">Order</th>
                 <th className="p-3">Placed</th>

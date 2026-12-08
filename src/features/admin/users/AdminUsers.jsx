@@ -50,9 +50,9 @@ export default function AdminUsers() {
     <div>
       <PageHeader title="Administrators" subtitle="Admin accounts can only be created by an existing administrator." actions={<button className={btnPrimary} onClick={() => setOpen(true)}><FaPlus /> New administrator</button>} />
       {!rows ? <Spinner /> : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600"><tr><th className="p-3">Name</th><th className="p-3">E-mail</th><th className="p-3">Created</th></tr></thead>
+            <thead className="bg-blush/40 text-left text-[11px] uppercase tracking-[0.14em] text-gray-600"><tr><th className="p-3">Name</th><th className="p-3">E-mail</th><th className="p-3">Created</th></tr></thead>
             <tbody>{rows.map((u) => <tr key={u.id} className="border-t"><td className="p-3 font-medium">{u.name}</td><td className="p-3">{u.email}</td><td className="p-3">{formatDate(u.created_at)}</td></tr>)}</tbody>
           </table>
         </div>

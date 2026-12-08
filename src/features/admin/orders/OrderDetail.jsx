@@ -59,7 +59,7 @@ export default function AdminOrderDetail() {
         subtitle={`Placed ${formatDate(order.created_at, true)}`}
         actions={<Link to="/admin/orders" className={btnSecondary}>Back to orders</Link>}
       />
-      <div className="bg-white rounded-xl shadow-sm p-5 flex flex-wrap items-center gap-3">
+      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5 flex flex-wrap items-center gap-3">
         <span className="text-sm text-gray-600">Status:</span>
         <span data-testid="admin-order-status"><OrderStatusBadge status={order.status} /></span>
         <div className="flex-1" />
@@ -72,10 +72,10 @@ export default function AdminOrderDetail() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm p-5 overflow-x-auto">
+        <div className="lg:col-span-2 bg-white rounded-2xl shadow-soft border border-gray-100 p-5 overflow-x-auto">
           <h2 className="font-semibold mb-3">Items</h2>
           <table className="w-full text-sm">
-            <thead className="text-left text-gray-500"><tr><th className="py-2">Item</th><th>Qty</th><th>Unit price</th><th>Unit cost</th><th className="text-right">Line total</th></tr></thead>
+            <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-gray-500"><tr><th className="py-2">Item</th><th>Qty</th><th>Unit price</th><th>Unit cost</th><th className="text-right">Line total</th></tr></thead>
             <tbody>
               {order.items.map((l) => (
                 <tr key={l.id} className="border-t">
@@ -95,7 +95,7 @@ export default function AdminOrderDetail() {
           </dl>
         </div>
         <div className="space-y-6 text-sm">
-          <div className="bg-white rounded-xl shadow-sm p-5">
+          <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
             <h2 className="font-semibold mb-2">Customer & delivery</h2>
             <p className="font-medium">{order.shipping.name}</p>
             <p>{order.shipping.phone}</p>
@@ -103,7 +103,7 @@ export default function AdminOrderDetail() {
             {order.customer && <p className="mt-2 text-gray-500">{order.customer.cus_code} · {order.customer.email}</p>}
             {order.notes && <p className="mt-2 p-2 bg-yellow-50 rounded">Note: {order.notes}</p>}
           </div>
-          <div className="bg-white rounded-xl shadow-sm p-5">
+          <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
             <h2 className="font-semibold mb-2">Payment</h2>
             <p>{order.payment_method} · {humanize(order.payment_status)}</p>
             {order.payment?.paid_at && <p className="text-gray-500">Collected {formatDate(order.payment.paid_at, true)}</p>}
@@ -111,7 +111,7 @@ export default function AdminOrderDetail() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm p-5">
+      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
         <h2 className="font-semibold mb-3">Status history</h2>
         <ul className="space-y-3 text-sm">
           {order.history.map((h, i) => (

@@ -234,7 +234,7 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
           className="fixed inset-0 bg-black/30 backdrop-blur-sm"
           onClick={onClose}
         />
-        <div className="relative bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="relative bg-white rounded-2xl shadow-lift max-w-2xl w-full max-h-[90vh] overflow-y-auto">
           <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-4 border-b">
             <h2 className="text-xl font-semibold">
               {mode === "add" ? "Add New Item" : "Edit Item"}
@@ -645,7 +645,7 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-500 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 bg-ink text-white shadow-soft py-2 rounded-full font-semibold hover:bg-purple-800 transition disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>

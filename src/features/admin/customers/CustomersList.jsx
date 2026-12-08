@@ -39,9 +39,9 @@ export default function CustomersList() {
         <button className="px-4 rounded-lg bg-gray-800 text-white">Search</button>
       </form>
       {!data ? <Spinner /> : data.data.length === 0 ? <EmptyState title="No customers found" /> : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600"><tr><th className="p-3">Customer</th><th className="p-3">Contact</th><th className="p-3">City</th><th className="p-3">Orders</th><th className="p-3">Spent</th><th className="p-3">Joined</th><th className="p-3">Status</th><th className="p-3"></th></tr></thead>
+            <thead className="bg-blush/40 text-left text-[11px] uppercase tracking-[0.14em] text-gray-600"><tr><th className="p-3">Customer</th><th className="p-3">Contact</th><th className="p-3">City</th><th className="p-3">Orders</th><th className="p-3">Spent</th><th className="p-3">Joined</th><th className="p-3">Status</th><th className="p-3"></th></tr></thead>
             <tbody>
               {data.data.map((c) => (
                 <tr key={c.id} className="border-t hover:bg-gray-50">
@@ -83,7 +83,7 @@ function CustomerView({ id, onClose }) {
           <h3 className="font-semibold">Orders</h3>
           {c.orders.length === 0 ? <p className="text-gray-500">No orders yet.</p> : (
             <table className="w-full">
-              <thead className="text-left text-gray-500"><tr><th className="py-2">Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+              <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-gray-500"><tr><th className="py-2">Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
               <tbody>
                 {c.orders.map((o) => (
                   <tr key={o.id} className="border-t">

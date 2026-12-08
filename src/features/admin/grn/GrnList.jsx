@@ -26,9 +26,9 @@ export default function GrnList() {
         <button className="px-4 rounded-lg bg-gray-800 text-white">Search</button>
       </form>
       {!data ? <Spinner /> : data.data.length === 0 ? <EmptyState title="No GRNs yet" message="Record your first supplier delivery to bring stock in." /> : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600"><tr><th className="p-3">GRN</th><th className="p-3">Supplier</th><th className="p-3">Invoice</th><th className="p-3">Received</th><th className="p-3">On time</th><th className="p-3">Lines</th><th className="p-3">Units (rejected)</th><th className="p-3">Value</th></tr></thead>
+            <thead className="bg-blush/40 text-left text-[11px] uppercase tracking-[0.14em] text-gray-600"><tr><th className="p-3">GRN</th><th className="p-3">Supplier</th><th className="p-3">Invoice</th><th className="p-3">Received</th><th className="p-3">On time</th><th className="p-3">Lines</th><th className="p-3">Units (rejected)</th><th className="p-3">Value</th></tr></thead>
             <tbody>
               {data.data.map((g) => (
                 <tr key={g.id} className="border-t hover:bg-gray-50">
@@ -68,7 +68,7 @@ function GrnView({ id, onClose }) {
             <div><p className="text-gray-500">Posted by</p><p className="font-medium">{grn.created_by_name}</p></div>
           </div>
           <table className="w-full">
-            <thead className="text-left text-gray-500"><tr><th className="py-2">Item</th><th>Batch</th><th>Expiry</th><th>Received</th><th>Rejected</th><th>Unit cost</th><th className="text-right">Line total</th></tr></thead>
+            <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-gray-500"><tr><th className="py-2">Item</th><th>Batch</th><th>Expiry</th><th>Received</th><th>Rejected</th><th>Unit cost</th><th className="text-right">Line total</th></tr></thead>
             <tbody>
               {grn.items.map((l) => (
                 <tr key={l.id} className="border-t">

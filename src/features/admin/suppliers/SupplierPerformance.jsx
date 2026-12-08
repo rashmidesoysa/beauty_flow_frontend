@@ -30,9 +30,9 @@ export default function SupplierPerformance() {
         <label className="text-sm">To<input type="date" className={inputClass} value={range.to} onChange={(e) => setRange((r) => ({ ...r, to: e.target.value }))} /></label>
       </div>
       {!rows ? <Spinner /> : rows.length === 0 ? <EmptyState title="No suppliers" /> : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600"><tr><th className="p-3">Supplier</th><th className="p-3">GRNs</th><th className="p-3">On-time</th><th className="p-3">Avg delay</th><th className="p-3">Units recv.</th><th className="p-3">Defect rate</th><th className="p-3">Return freq.</th><th className="p-3">Purchases</th><th className="p-3">Score</th></tr></thead>
+            <thead className="bg-blush/40 text-left text-[11px] uppercase tracking-[0.14em] text-gray-600"><tr><th className="p-3">Supplier</th><th className="p-3">GRNs</th><th className="p-3">On-time</th><th className="p-3">Avg delay</th><th className="p-3">Units recv.</th><th className="p-3">Defect rate</th><th className="p-3">Return freq.</th><th className="p-3">Purchases</th><th className="p-3">Score</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.supplier_id} className="border-t">

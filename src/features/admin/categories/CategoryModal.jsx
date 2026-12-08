@@ -111,7 +111,7 @@ export default function CategoryModal({
         />
 
         {/* Modal Content */}
-        <div className="relative bg-white rounded-lg shadow-xl max-w-md w-full">
+        <div className="relative bg-white rounded-2xl shadow-lift max-w-md w-full">
           <div className="flex justify-between items-center p-4 border-b">
             <h2 className="text-xl font-semibold">
               {mode === "add" ? "Add New Category" : "Edit Category"}
@@ -220,7 +220,7 @@ export default function CategoryModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-500 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 bg-ink text-white shadow-soft py-2 rounded-full font-semibold hover:bg-purple-800 transition disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>

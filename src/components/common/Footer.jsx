@@ -1,149 +1,82 @@
 import { Link } from "react-router-dom";
-import {
-  FaFacebook,
-  FaTwitter,
-  FaInstagram,
-  FaYoutube,
-  FaMapMarkerAlt,
-  FaPhone,
-  FaEnvelope,
-  FaCreditCard,
-  FaPaypal,
-  FaApplePay,
-} from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube, FaMapMarkerAlt, FaPhone, FaEnvelope, FaMoneyBillWave } from "react-icons/fa";
+
+const columns = [
+  {
+    title: "Shop",
+    links: [
+      ["All products", "/shop"],
+      ["Bestsellers", "/shop?sort=rating"],
+      ["New arrivals", "/shop?sort=newest"],
+      ["In stock", "/shop?in_stock=1"],
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      ["Track my order", "/account/orders"],
+      ["My wishlist", "/account/wishlist"],
+      ["Contact us", "/contact"],
+      ["About Beauty Flow", "/about"],
+    ],
+  },
+];
+
+const socials = [
+  [FaInstagram, "Instagram"],
+  [FaFacebookF, "Facebook"],
+  [FaTiktok, "TikTok"],
+  [FaYoutube, "YouTube"],
+];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-white pt-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full"></div>
-              <span className="text-xl font-bold">Beauty Flow</span>
-            </div>
-            <p className="text-gray-400 text-sm mb-4">
-              Your one-stop destination for premium beauty products. Quality,
-              elegance, and trust.
+    <footer className="bg-ink text-white/80">
+      <div className="container mx-auto px-4 pt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
+          <div className="lg:col-span-4">
+            <p className="font-display text-3xl font-semibold text-white">Beauty Flow</p>
+            <p className="text-[10px] tracking-[0.35em] uppercase text-pink-300 mt-1">Cosmetics &amp; Care</p>
+            <p className="text-sm text-white/60 mt-5 max-w-xs font-light leading-relaxed">
+              Premium beauty, honestly sourced and freshly stocked. Skincare, makeup and fragrance delivered across Sri Lanka.
             </p>
-            <div className="flex gap-3">
-              <a
-                href="#"
-                className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"
-              >
-                <FaFacebook size={14} />
-              </a>
-              <a
-                href="#"
-                className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"
-              >
-                <FaTwitter size={14} />
-              </a>
-              <a
-                href="#"
-                className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"
-              >
-                <FaInstagram size={14} />
-              </a>
-              <a
-                href="#"
-                className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"
-              >
-                <FaYoutube size={14} />
-              </a>
+            <div className="flex gap-2.5 mt-6">
+              {socials.map(([Icon, name]) => (
+                <a key={name} href="#" aria-label={name} className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-pink-300 hover:text-ink hover:border-pink-300 transition">
+                  <Icon size={13} />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  to="/shop"
-                  className="text-gray-400 hover:text-pink-500 transition"
-                >
-                  Shop
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/about"
-                  className="text-gray-400 hover:text-pink-500 transition"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact"
-                  className="text-gray-400 hover:text-pink-500 transition"
-                >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/account/orders"
-                  className="text-gray-400 hover:text-pink-500 transition"
-                >
-                  Track my order
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Contact Info</h3>
-            <ul className="space-y-3">
-              <li className="flex items-center gap-3 text-gray-400">
-                <FaMapMarkerAlt className="text-pink-500" />
-                <span className="text-sm">45 Gimpatha Road Keselwatta</span>
-              </li>
-              <li className="flex items-center gap-3 text-gray-400">
-                <FaPhone className="text-pink-500" />
-                <span className="text-sm">+9470 123 4567</span>
-              </li>
-              <li className="flex items-center gap-3 text-gray-400">
-                <FaEnvelope className="text-pink-500" />
-                <span className="text-sm">info@beautyflow.com</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Newsletter</h3>
-            <p className="text-gray-400 text-sm mb-3">
-              Subscribe to get special offers
-            </p>
-            <div className="flex">
-              <input
-                type="email"
-                placeholder="Your email"
-                className="flex-1 px-3 py-2 rounded-l-lg text-gray-800 focus:outline-none"
-              />
-              <button className="bg-pink-600 px-4 py-2 rounded-r-lg hover:bg-pink-700 transition">
-                Subscribe
-              </button>
+          {columns.map((col) => (
+            <div key={col.title} className="lg:col-span-2">
+              <h3 className="text-[11px] uppercase tracking-[0.25em] text-white mb-5">{col.title}</h3>
+              <ul className="space-y-3 text-sm">
+                {col.links.map(([label, to]) => (
+                  <li key={label}>
+                    <Link to={to} className="text-white/60 hover:text-pink-300 transition">{label}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
+          ))}
+
+          <div className="lg:col-span-4">
+            <h3 className="text-[11px] uppercase tracking-[0.25em] text-white mb-5">Visit &amp; contact</h3>
+            <ul className="space-y-3 text-sm text-white/60">
+              <li className="flex items-center gap-3"><FaMapMarkerAlt className="text-pink-300" /> 45 Gimpatha Road, Keselwatta</li>
+              <li className="flex items-center gap-3"><FaPhone className="text-pink-300" /> +94 70 123 4567</li>
+              <li className="flex items-center gap-3"><FaEnvelope className="text-pink-300" /> info@beautyflow.com</li>
+            </ul>
           </div>
         </div>
 
-        {/* Payment Methods */}
-        <div className="border-t border-gray-800 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex gap-4">
-              <FaCreditCard className="text-gray-400 text-2xl" />
-            </div>
-            <p className="text-gray-400 text-sm">
-              &copy; {currentYear} Beauty Flow. All rights reserved.
-            </p>
-          </div>
+        <div className="border-t border-white/10 py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/50">
+          <p>&copy; {year} Beauty Flow. All rights reserved.</p>
+          <p className="flex items-center gap-2"><FaMoneyBillWave className="text-pink-300" /> Cash on delivery, island-wide</p>
         </div>
       </div>
     </footer>

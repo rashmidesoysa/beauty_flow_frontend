@@ -93,7 +93,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
       {/* Mobile backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-20 md:hidden"
+          className="fixed inset-0 bg-ink/50 z-20 md:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}
@@ -102,8 +102,8 @@ export default function Sidebar({ isOpen, setIsOpen }) {
       <aside
         className={`
         fixed md:sticky top-0 left-0 z-30 h-screen 
-        bg-white
-        shadow-lg
+        bg-ink text-white/80
+        shadow-lift
         transform transition-all duration-300 ease-in-out
         ${isOpen ? "translate-x-0" : "-translate-x-full"} 
         md:translate-x-0
@@ -113,17 +113,18 @@ export default function Sidebar({ isOpen, setIsOpen }) {
       `}
       >
         {/* Logo Section */}
-        <div className="p-4 border-b border-gray-200">
+        <div className="px-5 py-6 border-b border-white/10">
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
-                Beauty Flow
-              </h1>
-              <p className="text-xs text-gray-500 mt-1">Admin Portal</p>
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-300 via-pink-500 to-purple-600 flex items-center justify-center font-display text-lg font-semibold text-white">BF</span>
+              <div className="leading-none">
+                <p className="font-display text-2xl font-semibold text-white">Beauty Flow</p>
+                <p className="text-[9px] uppercase tracking-[0.32em] text-pink-300 mt-1">Admin studio</p>
+              </div>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="md:hidden text-gray-400 hover:text-gray-600"
+              className="md:hidden text-white/50 hover:text-white"
             >
               <FaChevronLeft size={16} />
             </button>
@@ -140,12 +141,12 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                   <button
                     onClick={() => toggleSubmenu(item.name)}
                     className={`
-                      w-full flex items-center justify-between px-3 py-2.5 rounded-lg
+                      w-full flex items-center justify-between px-3 py-2.5 rounded-xl
                       transition-all duration-200
                       ${
                         isSubmenuActive(item.submenu)
-                          ? "bg-pink-50 text-pink-600"
-                          : "text-gray-700 hover:bg-gray-50 hover:text-pink-600"
+                          ? "bg-white/10 text-white"
+                          : "text-white/70 hover:bg-white/5 hover:text-white"
                       }
                     `}
                   >
@@ -162,7 +163,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
 
                   {/* Submenu Items */}
                   {openMenus[item.name] && (
-                    <div className="ml-9 mt-1 space-y-1">
+                    <div className="ml-6 mt-1 space-y-0.5 border-l border-white/10 pl-3">
                       {item.submenu.map((subItem) => (
                         <NavLink
                           key={subItem.path}
@@ -172,8 +173,8 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                             transition-all duration-200 text-sm
                             ${
                               isActive
-                                ? "bg-pink-50 text-pink-600"
-                                : "text-gray-500 hover:bg-gray-50 hover:text-pink-600"
+                                ? "text-pink-300 bg-white/5"
+                                : "text-white/55 hover:text-white"
                             }
                           `}
                           onClick={() => setIsOpen(false)}
@@ -191,12 +192,12 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                   to={item.path}
                   end={item.exact}
                   className={({ isActive }) => `
-                    flex items-center justify-between px-3 py-2.5 rounded-lg
+                    flex items-center justify-between px-3 py-2.5 rounded-xl
                     transition-all duration-200
                     ${
                       isActive
-                        ? "bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md"
-                        : "text-gray-700 hover:bg-gray-50 hover:text-pink-600"
+                        ? "bg-pink-300 text-ink font-medium shadow-soft"
+                        : "text-white/70 hover:bg-white/5 hover:text-white"
                     }
                   `}
                   onClick={() => setIsOpen(false)}
@@ -224,10 +225,10 @@ export default function Sidebar({ isOpen, setIsOpen }) {
         </nav>
 
         {/* Footer Section in Sidebar - Logout Button */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 bg-white">
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10 bg-ink">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-red-50 hover:text-red-600 transition-all duration-200"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/70 hover:bg-white/5 hover:text-pink-300 transition-all duration-200"
           >
             <FaSignOutAlt className="text-lg" />
             <span className="font-medium text-sm">Logout</span>

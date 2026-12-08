@@ -44,7 +44,7 @@ export default function Reports() {
           </>
         }
       />
-      <div className="bg-white rounded-xl shadow-sm p-4 flex flex-wrap items-end gap-3">
+      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-4 flex flex-wrap items-end gap-3">
         <label className="text-sm">From<input type="date" className={inputClass} value={filters.from} max={filters.to} onChange={set("from")} /></label>
         <label className="text-sm">To<input type="date" className={inputClass} value={filters.to} min={filters.from} onChange={set("to")} /></label>
         <label className="text-sm">Group by
@@ -66,24 +66,24 @@ export default function Reports() {
             <StatTile label="Cost of goods" value={formatMoney(data.totals.cost)} tone="amber" />
             <StatTile label="Gross profit" value={formatMoney(data.totals.gross_profit)} tone="green" hint={data.totals.revenue ? `${((data.totals.gross_profit / data.totals.revenue) * 100).toFixed(1)}% margin` : null} />
           </div>
-          <div className="bg-white rounded-xl shadow-sm p-5">
+          <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
             <h2 className="font-semibold mb-3">Revenue vs gross profit</h2>
             <div className="h-80"><Bar data={chart} options={{ ...baseOptions, plugins: { legend: { display: true, position: "bottom" } } }} /></div>
           </div>
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl shadow-sm p-5">
+            <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
               <h2 className="font-semibold mb-3">Top selling items</h2>
               {data.top_items.length === 0 ? <p className="text-sm text-gray-500">No sales in this period.</p> : (
                 <table className="w-full text-sm">
-                  <thead className="text-left text-gray-500"><tr><th className="py-2">Item</th><th>Qty</th><th className="text-right">Revenue</th></tr></thead>
+                  <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-gray-500"><tr><th className="py-2">Item</th><th>Qty</th><th className="text-right">Revenue</th></tr></thead>
                   <tbody>{data.top_items.map((t) => <tr key={t.item_id} className="border-t"><td className="py-2">{t.item_name}</td><td>{t.qty_sold}</td><td className="text-right">{formatMoney(t.revenue)}</td></tr>)}</tbody>
                 </table>
               )}
             </div>
-            <div className="bg-white rounded-xl shadow-sm p-5 overflow-x-auto">
+            <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5 overflow-x-auto">
               <h2 className="font-semibold mb-3">Breakdown</h2>
               <table className="w-full text-sm">
-                <thead className="text-left text-gray-500"><tr><th className="py-2">Period</th><th>Orders</th><th>Revenue</th><th className="text-right">Profit</th></tr></thead>
+                <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-gray-500"><tr><th className="py-2">Period</th><th>Orders</th><th>Revenue</th><th className="text-right">Profit</th></tr></thead>
                 <tbody>{data.rows.filter((r) => r.orders > 0).map((r) => <tr key={r.period} className="border-t"><td className="py-2">{r.period}</td><td>{r.orders}</td><td>{formatMoney(r.revenue)}</td><td className="text-right">{formatMoney(r.gross_profit)}</td></tr>)}</tbody>
               </table>
             </div>

@@ -51,16 +51,16 @@ export default function NotificationBell() {
 
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen((o) => !o)} className="relative text-white hover:text-pink-200" aria-label={`Notifications (${unread} unread)`}>
+      <button onClick={() => setOpen((o) => !o)} className="relative w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 hover:text-pink-700 hover:border-pink-300 transition" aria-label={`Notifications (${unread} unread)`}>
         <FaBell size={20} />
         {unread > 0 && (
-          <span className="absolute -top-1 -right-2 bg-red-500 text-white text-[10px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center">{unread > 99 ? "99+" : unread}</span>
+          <span className="absolute -top-1 -right-1 bg-pink-600 ring-2 ring-cream text-white text-[10px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center">{unread > 99 ? "99+" : unread}</span>
         )}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl z-50 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
-            <span className="font-semibold text-gray-800">Notifications</span>
+        <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-lift z-50 overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-blush/50">
+            <span className="font-display text-lg font-semibold text-ink">Notifications</span>
             {unread > 0 && <button onClick={markAll} className="text-xs text-pink-600 hover:underline">Mark all read</button>}
           </div>
           <ul className="max-h-96 overflow-y-auto divide-y">

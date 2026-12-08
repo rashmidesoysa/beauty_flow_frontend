@@ -42,9 +42,9 @@ export default function OrdersList() {
       </form>
       {error && <p className="text-red-600 mb-3" role="alert">{error}</p>}
       {state.loading ? <Spinner /> : state.rows.length === 0 ? <EmptyState title="No orders found" /> : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600">
+            <thead className="bg-blush/40 text-left text-[11px] uppercase tracking-[0.14em] text-gray-600">
               <tr><th className="p-3">Order</th><th className="p-3">Customer</th><th className="p-3">City</th><th className="p-3">Items</th><th className="p-3">Total</th><th className="p-3">Payment</th><th className="p-3">Status</th><th className="p-3">Placed</th></tr>
             </thead>
             <tbody>

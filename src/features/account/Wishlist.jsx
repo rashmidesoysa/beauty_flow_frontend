@@ -18,7 +18,7 @@ export default function Wishlist() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-4">Wishlist</h1>
+      <h1 className="text-3xl font-semibold text-gray-900 mb-4">Wishlist</h1>
       {visible.length === 0 ? (
         <EmptyState title="Your wishlist is empty" message="Tap the heart on any product to save it here." action={<Link to="/shop" className="text-pink-600 font-semibold">Browse products</Link>} />
       ) : (

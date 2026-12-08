@@ -16,9 +16,9 @@ export default function WishlistInsights() {
     <div>
       <PageHeader title="Wishlist insights" subtitle="Products customers are saving for later: a demand signal for purchasing and promotions." />
       {!rows ? <Spinner /> : rows.length === 0 ? <EmptyState title="No wishlist activity yet" /> : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600"><tr><th className="p-3">Item</th><th className="p-3 w-1/3">Wishlisted by</th><th className="p-3">In stock</th><th className="p-3">Price</th></tr></thead>
+            <thead className="bg-blush/40 text-left text-[11px] uppercase tracking-[0.14em] text-gray-600"><tr><th className="p-3">Item</th><th className="p-3 w-1/3">Wishlisted by</th><th className="p-3">In stock</th><th className="p-3">Price</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.item_id} className="border-t">

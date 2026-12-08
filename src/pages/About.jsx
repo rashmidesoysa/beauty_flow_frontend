@@ -1,9 +1,9 @@
 export default function About() {
   return (
-    <div className="pt-24 pb-16 bg-gray-50 min-h-screen">
+    <div className="pt-36 pb-20 bg-cream min-h-screen">
       <div className="container mx-auto px-4">
-        <h1 className="text-3xl font-bold text-gray-800 mb-8">About Us</h1>
-        <div className="bg-white rounded-lg shadow-sm p-8">
+        <h1 className="text-5xl font-semibold text-ink mb-8">About Us</h1>
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-8">
            <p className="text-gray-600 leading-8">
         From the teardrop isle of Ceylon, an exotic paradise nestled in the
         heart of the Indian Ocean, comes natural well-being rituals drawn from

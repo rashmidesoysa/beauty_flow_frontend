@@ -40,11 +40,11 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <div className="xl:col-span-2 bg-white rounded-xl shadow-sm p-5">
+        <div className="xl:col-span-2 bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
           <h2 className="font-semibold text-gray-800 mb-3">Revenue, last 30 days</h2>
           <div className="h-72"><Line data={chart} options={baseOptions} /></div>
         </div>
-        <div className="bg-white rounded-xl shadow-sm p-5">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
           <h2 className="font-semibold text-gray-800 mb-3">Orders by status</h2>
           <ul className="space-y-2">
             {Object.entries(data.order_status).map(([s, c]) => (
@@ -58,7 +58,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl shadow-sm p-5">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
           <h2 className="font-semibold text-gray-800 mb-3">Recent orders</h2>
           {data.recent_orders.length === 0 ? <p className="text-sm text-gray-500">No orders yet.</p> : (
             <ul className="divide-y text-sm">
@@ -77,7 +77,7 @@ export default function Dashboard() {
             </ul>
           )}
         </div>
-        <div className="bg-white rounded-xl shadow-sm p-5">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
           <h2 className="font-semibold text-gray-800 mb-3">Top sellers this month</h2>
           {data.top_items.length === 0 ? <p className="text-sm text-gray-500">No sales yet this month.</p> : (
             <ol className="space-y-2 text-sm">
@@ -90,7 +90,7 @@ export default function Dashboard() {
             </ol>
           )}
         </div>
-        <div className="bg-white rounded-xl shadow-sm p-5">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-semibold text-gray-800">Open stock alerts</h2>
             <Link to="/admin/inventory?tab=alerts" className="text-xs text-pink-600">See all</Link>

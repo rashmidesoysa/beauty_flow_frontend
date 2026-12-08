@@ -85,7 +85,7 @@ export default function GrnCreate() {
   return (
     <form onSubmit={submit} noValidate className="space-y-6">
       <PageHeader title="New Goods Received Note" subtitle="Record what arrived from the supplier. Rejected units are not added to stock." actions={<Link to="/admin/grn" className={btnSecondary}>Cancel</Link>} />
-      <div className="bg-white rounded-xl shadow-sm p-5 grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5 grid grid-cols-1 md:grid-cols-4 gap-4">
         <Field label="Supplier" htmlFor="supplier_id" error={errors.supplier_id} required>
           <select id="supplier_id" className={inputClass} value={header.supplier_id} onChange={setH("supplier_id")}>
             <option value="">Select supplier</option>
@@ -98,10 +98,10 @@ export default function GrnCreate() {
         <div className="md:col-span-4"><Field label="Remarks" htmlFor="remarks"><input id="remarks" className={inputClass} value={header.remarks} onChange={setH("remarks")} maxLength={500} /></Field></div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm p-5 overflow-x-auto">
+      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5 overflow-x-auto">
         <h2 className="font-semibold mb-3">Lines</h2>
         <table className="w-full text-sm min-w-[900px]">
-          <thead className="text-left text-gray-500"><tr><th className="pb-2 w-64">Item</th><th>Batch no.</th><th>Mfg date</th><th>Expiry</th><th className="w-24">Received</th><th className="w-24">Rejected</th><th className="w-28">Unit cost</th><th className="text-right">Line total</th><th></th></tr></thead>
+          <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-gray-500"><tr><th className="pb-2 w-64">Item</th><th>Batch no.</th><th>Mfg date</th><th>Expiry</th><th className="w-24">Received</th><th className="w-24">Rejected</th><th className="w-28">Unit cost</th><th className="text-right">Line total</th><th></th></tr></thead>
           <tbody>
             {lines.map((l, i) => {
               const item = itemsById[l.item_id];

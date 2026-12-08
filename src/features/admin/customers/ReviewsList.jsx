@@ -52,7 +52,7 @@ export default function ReviewsList() {
       {!data ? <Spinner /> : data.data.length === 0 ? <EmptyState title="No reviews yet" /> : (
         <div className="space-y-3">
           {data.data.map((r) => (
-            <div key={r.id} className="bg-white rounded-xl shadow-sm p-4">
+            <div key={r.id} className="bg-white rounded-2xl shadow-soft border border-gray-100 p-4">
               <div className="flex flex-wrap items-center gap-3">
                 <Stars value={r.rating} />
                 <span className="font-medium">{r.item?.item_name}</span>

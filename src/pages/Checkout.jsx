@@ -88,12 +88,12 @@ export default function Checkout() {
   const total = quote?.total ?? subtotal;
 
   return (
-    <div className="pt-24 pb-16 bg-gray-50 min-h-screen">
+    <div className="pt-36 pb-20 bg-cream min-h-screen">
       <div className="container mx-auto px-4">
-        <h1 className="text-3xl font-bold text-gray-800 mb-8">Checkout</h1>
+        <h1 className="text-5xl font-semibold text-ink mb-10">Checkout</h1>
         <form onSubmit={submit} noValidate className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 bg-white rounded-lg shadow-sm p-6 space-y-4">
-            <h2 className="text-xl font-semibold">Delivery details</h2>
+          <div className="lg:col-span-2 bg-white rounded-2xl shadow-soft border border-gray-100 p-6 space-y-4">
+            <h2 className="text-2xl font-semibold text-ink">Delivery details</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field label="Full name" htmlFor="name" error={errors.name} required>
                 <input id="name" className={inputClass} value={form.name} onChange={set("name")} autoComplete="name" />
@@ -117,8 +117,8 @@ export default function Checkout() {
               <textarea id="notes" rows={2} maxLength={500} className={inputClass} value={form.notes} onChange={set("notes")} placeholder="e.g. call before delivery" />
             </Field>
 
-            <h2 className="text-xl font-semibold pt-2">Payment method</h2>
-            <div className="flex items-center gap-3 border-2 border-pink-500 bg-pink-50 rounded-lg p-4">
+            <h2 className="text-2xl font-semibold text-ink pt-2">Payment method</h2>
+            <div className="flex items-center gap-3 border border-pink-300 bg-blush/70 rounded-2xl p-4">
               <FaMoneyBillWave className="text-pink-600 text-xl" />
               <div>
                 <p className="font-semibold text-gray-800">Cash on Delivery</p>
@@ -127,8 +127,8 @@ export default function Checkout() {
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm p-6 h-fit">
-            <h2 className="text-xl font-semibold mb-4">Order summary</h2>
+          <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-6 h-fit">
+            <h2 className="text-2xl font-semibold text-ink mb-4">Order summary</h2>
             <ul className="space-y-2 text-sm">
               {cart.map((l) => (
                 <li key={l.id} className="flex justify-between gap-2">
@@ -137,10 +137,10 @@ export default function Checkout() {
                 </li>
               ))}
             </ul>
-            <hr className="my-4" />
+            <hr className="my-4 border-gray-100" />
             <div className="flex justify-between mb-2"><span>Subtotal</span><span>{formatMoney(subtotal)}</span></div>
             <div className="flex justify-between mb-2"><span>Shipping</span><span>{!quote ? "…" : shipping === 0 ? "Free" : formatMoney(shipping)}</span></div>
-            <div className="flex justify-between font-bold text-lg mt-3"><span>Total payable</span><span className="text-pink-600" data-testid="checkout-total">{formatMoney(total)}</span></div>
+            <div className="flex justify-between font-bold text-lg mt-3"><span>Total payable</span><span className="text-ink" data-testid="checkout-total">{formatMoney(total)}</span></div>
             {quote?.problems?.length > 0 && (
               <p className="mt-4 text-sm text-red-600" role="alert">
                 {quote.problems[0].message} <Link to="/cart" className="underline font-semibold">Review your cart</Link>
@@ -152,7 +152,7 @@ export default function Checkout() {
                 <button type="button" className="underline font-semibold" onClick={() => { setQuoteFailed(false); setAttempt((n) => n + 1); }}>Try again</button>
               </p>
             )}
-            <button type="submit" disabled={placing || !quote || quote.problems?.length > 0} className="mt-6 w-full bg-pink-600 text-white py-3 rounded-lg font-semibold hover:bg-pink-700 disabled:bg-gray-300 flex items-center justify-center gap-2">
+            <button type="submit" disabled={placing || !quote || quote.problems?.length > 0} className="mt-6 w-full bg-ink text-white py-4 rounded-full text-sm uppercase tracking-[0.18em] shadow-soft hover:bg-purple-800 disabled:bg-gray-300 flex items-center justify-center gap-2">
               <FaLock size={14} /> {placing ? "Placing order…" : !quote && !quoteFailed ? "Checking availability…" : "Place order"}
             </button>
             <Link to="/cart" className="block text-pink-600 text-sm mt-4 hover:underline">← Back to cart</Link>

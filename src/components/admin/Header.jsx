@@ -26,19 +26,19 @@ export default function Header({ toggleSidebar }) {
   }
 
   return (
-    <header className="bg-gradient-to-r from-pink-600 to-purple-600 shadow-lg px-4 py-3 flex justify-between items-center">
+    <header className="bg-cream/90 backdrop-blur border-b border-gray-200 px-4 md:px-8 py-3.5 flex justify-between items-center">
       <button 
         onClick={toggleSidebar}
-        className="md:hidden text-white hover:text-pink-200 transition-colors"
+        className="md:hidden text-gray-800 hover:text-pink-700 transition-colors"
       >
         <FaBars size={24} />
       </button>
       
       <div className="hidden md:block">
-        <h2 className="text-white font-semibold text-lg">
+        <p className="text-[10px] uppercase tracking-[0.28em] text-pink-600">Beauty Flow studio</p>
+        <h2 className="font-display text-2xl font-semibold text-ink leading-tight">
           Welcome back, {user?.name || 'Admin'}
         </h2>
-        <p className="text-pink-100 text-xs">Manage your beauty business</p>
       </div>
       
       <div className="flex items-center gap-4">
@@ -47,15 +47,15 @@ export default function Header({ toggleSidebar }) {
         <div className="relative" ref={dropdownRef}>
           <button 
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="flex items-center gap-2 text-white hover:text-pink-200 transition-colors"
+            className="flex items-center gap-2 bg-white border border-gray-200 rounded-full pl-1.5 pr-3 py-1.5 text-gray-800 hover:border-pink-300 transition-colors"
           >
-            <FaUserCircle size={28} />
-            <span className="hidden md:inline font-medium">{user?.name || 'Admin'}</span>
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-300 to-purple-600 text-white flex items-center justify-center"><FaUserCircle size={18} /></span>
+            <span className="hidden md:inline text-sm font-medium">{user?.name || 'Admin'}</span>
             <FaChevronDown size={12} className="hidden md:block" />
           </button>
           
           {isDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl z-50 overflow-hidden">
+            <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-lift border border-gray-100 z-50 overflow-hidden">
               <div className="px-4 py-3 bg-gray-50 border-b">
                 <p className="font-semibold text-gray-800">{user?.name}</p>
                 <p className="text-xs text-gray-500">{user?.email}</p>

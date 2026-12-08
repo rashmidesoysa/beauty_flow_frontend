@@ -1,6 +1,6 @@
 export default function Contact() {
   return (
-    <div className="pt-24 pb-16 bg-gray-50 min-h-screen">
+    <div className="pt-36 pb-20 bg-cream min-h-screen">
       <div className="container mx-auto px-4">
         
 

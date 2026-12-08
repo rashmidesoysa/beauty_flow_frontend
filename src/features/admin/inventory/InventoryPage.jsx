@@ -121,9 +121,9 @@ function StockTab({ initialStatus }) {
         </form>
       </div>
       {data.data.length === 0 ? <EmptyState title="No items match" /> : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600">
+            <thead className="bg-blush/40 text-left text-[11px] uppercase tracking-[0.14em] text-gray-600">
               <tr><th className="p-3">Item</th><th className="p-3">On hand</th><th className="p-3">Sellable</th><th className="p-3">Reserved</th><th className="p-3">Reorder at</th><th className="p-3">Stock</th><th className="p-3">Nearest expiry</th><th className="p-3">Value</th><th className="p-3"></th></tr>
             </thead>
             <tbody>
@@ -162,7 +162,7 @@ function BatchesModal({ item, onClose }) {
     <Modal open title={`Batches: ${item.item_name}`} onClose={onClose} wide>
       {!rows ? <Spinner /> : rows.length === 0 ? <p className="text-sm text-gray-500">No batches received yet. Post a GRN to add stock.</p> : (
         <table className="w-full text-sm">
-          <thead className="text-left text-gray-500"><tr><th className="py-2">Batch</th><th>Received</th><th>Expiry</th><th>Received qty</th><th>Available</th><th>Unit cost</th></tr></thead>
+          <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-gray-500"><tr><th className="py-2">Batch</th><th>Received</th><th>Expiry</th><th>Received qty</th><th>Available</th><th>Unit cost</th></tr></thead>
           <tbody>
             {rows.map((b) => (
               <tr key={b.id} className={`border-t ${b.is_expired ? "text-red-600" : ""}`}>
@@ -262,7 +262,7 @@ function AlertsTab() {
         <option value="all">All</option>
       </select>
       {!rows ? <Spinner /> : rows.length === 0 ? <EmptyState title="No alerts" message="Low-stock and expiry alerts appear here." /> : (
-        <div className="bg-white rounded-xl shadow-sm divide-y">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 divide-y">
           {rows.map((a) => (
             <div key={a.id} className="p-4 flex flex-wrap items-center gap-3 text-sm">
               <Badge className={a.type.includes("EXPIR") ? "bg-orange-100 text-orange-800" : "bg-red-100 text-red-700"}>{humanize(a.type)}</Badge>
@@ -292,9 +292,9 @@ function MovementsTab() {
         {["GRN_IN", "SALE_OUT", "CANCEL_IN", "RETURN_IN", "ADJUST_IN", "ADJUST_OUT", "EXPIRED_OUT"].map((t) => <option key={t} value={t}>{humanize(t)}</option>)}
       </select>
       {!data ? <Spinner /> : data.data.length === 0 ? <EmptyState title="No movements yet" /> : (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600"><tr><th className="p-3">When</th><th className="p-3">Item</th><th className="p-3">Type</th><th className="p-3">Qty</th><th className="p-3">Balance</th><th className="p-3">Batch</th><th className="p-3">Note</th><th className="p-3">By</th></tr></thead>
+            <thead className="bg-blush/40 text-left text-[11px] uppercase tracking-[0.14em] text-gray-600"><tr><th className="p-3">When</th><th className="p-3">Item</th><th className="p-3">Type</th><th className="p-3">Qty</th><th className="p-3">Balance</th><th className="p-3">Batch</th><th className="p-3">Note</th><th className="p-3">By</th></tr></thead>
             <tbody>
               {data.data.map((m) => (
                 <tr key={m.id} className="border-t">

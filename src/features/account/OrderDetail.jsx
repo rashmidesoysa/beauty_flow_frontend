@@ -58,7 +58,7 @@ export default function OrderDetail() {
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Order {order.order_number}</h1>
+          <h1 className="text-3xl font-semibold text-gray-900">Order {order.order_number}</h1>
           <p className="text-sm text-gray-500">Placed {formatDate(order.created_at, true)}</p>
         </div>
         <div className="flex items-center gap-3">
@@ -68,10 +68,10 @@ export default function OrderDetail() {
       </div>
 
       {!terminal ? (
-        <ol className="bg-white rounded-xl shadow-sm p-6 grid grid-cols-5 gap-2 text-center text-xs" aria-label="Order progress">
+        <ol className="bg-white rounded-2xl shadow-soft border border-gray-100 p-6 grid grid-cols-5 gap-2 text-center text-xs" aria-label="Order progress">
           {STEPS.map((s, i) => (
             <li key={s} className="flex flex-col items-center gap-2">
-              <span className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${i <= stepIndex ? "bg-pink-600 text-white" : "bg-gray-200 text-gray-500"}`}>{i + 1}</span>
+              <span className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${i <= stepIndex ? "bg-ink text-white" : "bg-gray-200 text-gray-500"}`}>{i + 1}</span>
               <span className={i <= stepIndex ? "text-gray-800 font-semibold" : "text-gray-400"}>{humanize(s)}</span>
             </li>
           ))}
@@ -83,7 +83,7 @@ export default function OrderDetail() {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="md:col-span-2 bg-white rounded-xl shadow-sm p-6">
+        <div className="md:col-span-2 bg-white rounded-2xl shadow-soft border border-gray-100 p-6">
           <h2 className="font-semibold mb-3">Items</h2>
           <ul className="divide-y">
             {order.items.map((l) => (
@@ -104,21 +104,21 @@ export default function OrderDetail() {
           </dl>
         </div>
         <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm p-6 text-sm">
+          <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-6 text-sm">
             <h2 className="font-semibold mb-2">Delivery</h2>
             <p>{order.shipping.name}</p>
             <p>{order.shipping.address}</p>
             <p>{order.shipping.city} {order.shipping.postal_code}</p>
             <p className="text-gray-500 mt-1">{order.shipping.phone}</p>
           </div>
-          <div className="bg-white rounded-xl shadow-sm p-6 text-sm">
+          <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-6 text-sm">
             <h2 className="font-semibold mb-2">Payment</h2>
             <p>Cash on delivery · <span className="font-medium">{humanize(order.payment_status)}</span></p>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm p-6">
+      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-6">
         <h2 className="font-semibold mb-3">History</h2>
         <ul className="space-y-3 text-sm">
           {order.history.map((h, i) => (
