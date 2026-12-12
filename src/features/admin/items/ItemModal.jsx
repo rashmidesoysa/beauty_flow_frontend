@@ -33,6 +33,8 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
     group_code: "",
     type_code: "",
     price_level: "",
+    reorder_level: "10",
+    track_expiry: true,
     image: null,
   });
   const [errors, setErrors] = useState({});
@@ -102,6 +104,8 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
         group_code: item.group_code || "",
         type_code: item.type_code || "",
         price_level: item.price_level || "",
+        reorder_level: String(item.reorder_level ?? 10),
+        track_expiry: item.track_expiry ?? true,
         image: null,
       });
       setImagePreview(item.image_url ? getImageUrl(item.image_url) : null);
@@ -124,6 +128,8 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
         group_code: "",
         type_code: "",
         price_level: "",
+        reorder_level: "10",
+        track_expiry: true,
         image: null,
       });
       setImagePreview(null);
@@ -191,6 +197,8 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
         submitData.append("type_code", formData.type_code);
       if (formData.price_level)
         submitData.append("price_level", formData.price_level);
+      submitData.append("reorder_level", formData.reorder_level === "" ? "0" : formData.reorder_level);
+      submitData.append("track_expiry", formData.track_expiry ? "1" : "0");
       if (formData.image) submitData.append("image", formData.image);
 
       if (mode === "add") {
@@ -226,7 +234,7 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
           className="fixed inset-0 bg-black/30 backdrop-blur-sm"
           onClick={onClose}
         />
-        <div className="relative bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="relative bg-white rounded-2xl shadow-lift max-w-2xl w-full max-h-[90vh] overflow-y-auto">
           <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-4 border-b">
             <h2 className="text-xl font-semibold">
               {mode === "add" ? "Add New Item" : "Edit Item"}
@@ -472,6 +480,35 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
                 />
               </div>
 
+              {/* Stock control */}
+              <div>
+                <label htmlFor="reorder_level" className="block text-gray-700 mb-1 font-medium">
+                  Reorder Level
+                </label>
+                <input
+                  id="reorder_level"
+                  type="number"
+                  min="0"
+                  value={formData.reorder_level}
+                  onChange={(e) => setFormData({ ...formData, reorder_level: e.target.value })}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
+                />
+                <p className="text-xs text-gray-500 mt-1">A low-stock alert is raised at or below this quantity.</p>
+                {errors.reorder_level && <p className="text-red-500 text-sm mt-1">{Array.isArray(errors.reorder_level) ? errors.reorder_level[0] : errors.reorder_level}</p>}
+              </div>
+              <div className="flex items-center gap-2 mt-7">
+                <input
+                  id="track_expiry"
+                  type="checkbox"
+                  checked={formData.track_expiry}
+                  onChange={(e) => setFormData({ ...formData, track_expiry: e.target.checked })}
+                  className="h-4 w-4 accent-pink-600"
+                />
+                <label htmlFor="track_expiry" className="text-gray-700 font-medium">
+                  Track expiry dates (GRNs must record an expiry date)
+                </label>
+              </div>
+
               {/* Inventory Units */}
               <div>
                 <label className="block text-gray-700 mb-1 font-medium">
@@ -608,7 +645,7 @@ export default function ItemModal({ mode, item, isOpen, onClose, onSuccess }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-500 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 bg-ink text-white shadow-soft py-2 rounded-full font-semibold hover:bg-purple-800 transition disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>

@@ -17,7 +17,7 @@ export default function ViewCategoryModal({
           className="fixed inset-0 bg-black/30 backdrop-blur-sm"
           onClick={onClose}
         />
-        <div className="relative bg-white rounded-lg shadow-xl max-w-2xl w-full">
+        <div className="relative bg-white rounded-2xl shadow-lift max-w-2xl w-full">
           <div className="flex justify-between items-center p-4 border-b">
             <h2 className="text-xl font-semibold">Category Details</h2>
             <button
@@ -90,7 +90,7 @@ export default function ViewCategoryModal({
                 onClose();
                 onEdit();
               }}
-              className="px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-lg font-semibold flex items-center gap-2"
+              className="px-4 py-2 bg-ink text-white shadow-soft rounded-full font-semibold flex items-center gap-2"
             >
               <FaEdit /> Edit Category
             </button>

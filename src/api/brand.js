@@ -5,7 +5,7 @@ export const brandApi = {
     getAll: () => api.get('/api/admin/brands'),
 
     // Get single brand
-    getById: (id) => api.get(`/api/admin/brands/${id}`),
+    getById: (id) => api.get(`/api/admin/brand/${id}`),
 
     // Create brand
     create: (data) => {

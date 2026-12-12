@@ -1,88 +1,78 @@
+import { useState } from "react";
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock, FaPaperPlane } from "react-icons/fa";
+import { PageHero, pillPrimary } from "../components/store/StoreUI";
+import { Field, inputClass } from "../components/ui/Kit";
+
+export const STORE_EMAIL = "info@beautyflow.com";
+
+const details = [
+  { icon: FaPhoneAlt, title: "Call us", lines: ["+94 70 162 8966", "+94 11 174 8754"], href: "tel:+94701628966" },
+  { icon: FaEnvelope, title: "E-mail", lines: [STORE_EMAIL], href: `mailto:${STORE_EMAIL}` },
+  { icon: FaMapMarkerAlt, title: "Visit", lines: ["45 Keselwatta Street", "Colombo 03, Sri Lanka"] },
+  { icon: FaClock, title: "Hours", lines: ["Online orders 24 hours", "Cash on delivery island-wide"] },
+];
+
+const EMPTY = { name: "", phone: "", email: "", subject: "", message: "" };
+
 export default function Contact() {
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = (e) => {
+    e.preventDefault();
+    const v = {};
+    if (!form.name.trim()) v.name = "Please enter your name.";
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) v.email = "Please enter a valid e-mail address.";
+    if (form.phone && !/^\+?[0-9 ]{9,15}$/.test(form.phone)) v.phone = "Please enter a valid phone number.";
+    if (form.message.trim().length < 10) v.message = "Please write at least 10 characters.";
+    setErrors(v);
+    if (Object.keys(v).length) return;
+    // No contact endpoint exists on the API yet, so hand the message to the visitor's e-mail app.
+    const body = `${form.message}\n\n${form.name}\n${form.email}${form.phone ? `\n${form.phone}` : ""}`;
+    window.location.href = `mailto:${STORE_EMAIL}?subject=${encodeURIComponent(form.subject || "Enquiry from the Beauty Flow website")}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
-    <div className="pt-24 pb-16 bg-gray-50 min-h-screen">
-      <div className="container mx-auto px-4">
-        
+    <div className="bg-cream pb-20">
+      <PageHero eyebrow="We're here to help" title="Get in touch" subtitle="Questions about a product, an order or a delivery? Send us a note and we'll reply soon." crumbs={[{ label: "Contact" }]} />
 
-    <div className="bg-white shadow-md rounded-lg p-6">
-      
-      <div className="bg-[#16234d] text-white text-center py-3 font-semibold text-lg rounded-t-md">
-        Get In Touch With Us Now!
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
-        
-        {/* Phone */}
-        <div className="text-center border-r md:border-r border-gray-200">
-          <div className="text-2xl">📞</div>
-          <h3 className="font-bold text-xl mt-2">Phone Number</h3>
-          <p className="text-gray-600">+94701628966</p>
-          <p className="text-gray-600">+9411748754</p>
+      <div className="container mx-auto px-4 mt-4 grid lg:grid-cols-5 gap-8 items-start">
+        <div className="lg:col-span-2 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          {details.map(({ icon: Icon, title, lines, href }) => {
+            const inner = (
+              <>
+                <span className="w-12 h-12 rounded-full bg-blush text-pink-600 flex items-center justify-center shrink-0"><Icon /></span>
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-gray-500">{title}</p>
+                  {lines.map((l) => <p key={l} className="text-gray-900">{l}</p>)}
+                </div>
+              </>
+            );
+            const cls = "flex items-center gap-4 bg-white rounded-2xl border border-gray-100 shadow-soft p-5";
+            return href ? <a key={title} href={href} className={`${cls} hover:border-pink-200 transition`}>{inner}</a> : <div key={title} className={cls}>{inner}</div>;
+          })}
         </div>
 
-        {/* Email */}
-        <div className="text-center">
-          <div className="text-2xl">📧</div>
-          <h3 className="font-bold text-xl mt-2">Email</h3>
-          <p className="text-gray-600">info@beautyflow.com</p>
-         </div>
-
-        {/* Location */}
-        <div className="text-center border-t pt-4 border-gray-200">
-          <div className="text-2xl">📍</div>
-          <h3 className="font-bold text-xl mt-2">Location</h3>
-          <p className="text-gray-600 text-sm">
-           45 keselwathth street, Colombo 03, Sri Lanka
-          </p>
-        </div>
-
-        {/* Working Hours */}
-        <div className="text-center border-t pt-4 border-gray-200">
-          <div className="text-2xl">⏰</div>
-          <h3 className="font-bold text-xl mt-2">Working Hours</h3>
-          <p className="text-gray-600 text-sm">
-           24 Hours<br />
-           
-          </p>
-        </div>
-
+        <form onSubmit={submit} noValidate className="lg:col-span-3 bg-white rounded-[2rem] border border-gray-100 shadow-soft p-6 md:p-10 space-y-5">
+          <div>
+            <h2 className="font-display text-3xl font-semibold text-ink">Send a message</h2>
+            <p className="text-sm text-gray-500 mt-1">Your e-mail app will open with the message ready to send.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            <Field label="Your name" htmlFor="c-name" error={errors.name} required><input id="c-name" className={inputClass} value={form.name} onChange={set("name")} autoComplete="name" /></Field>
+            <Field label="Phone" htmlFor="c-phone" error={errors.phone}><input id="c-phone" className={inputClass} value={form.phone} onChange={set("phone")} autoComplete="tel" placeholder="07X XXX XXXX" /></Field>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            <Field label="E-mail" htmlFor="c-email" error={errors.email} required><input id="c-email" type="email" className={inputClass} value={form.email} onChange={set("email")} autoComplete="email" /></Field>
+            <Field label="Subject" htmlFor="c-subject"><input id="c-subject" className={inputClass} value={form.subject} onChange={set("subject")} placeholder="e.g. Order BF-…" /></Field>
+          </div>
+          <Field label="Message" htmlFor="c-message" error={errors.message} required>
+            <textarea id="c-message" rows={5} maxLength={2000} className={inputClass} value={form.message} onChange={set("message")} />
+          </Field>
+          <button type="submit" className={pillPrimary}><FaPaperPlane size={11} /> Send message</button>
+        </form>
       </div>
     </div>
-  <div className="bg-[#16234d] text-white text-center py-3 font-semibold text-lg rounded-t-md">Contact Us
-          </div>
-          <form className="p-6 space-y-4">
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input className="border p-3 rounded w-full" placeholder="First Name *" />
-          <input className="border p-3 rounded w-full" placeholder="Last Name" />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input className="border p-3 rounded w-full" placeholder="Mobile No *" />
-          <input className="border p-3 rounded w-full" placeholder="Email ID *" />
-        </div>
-
-        <textarea
-          className="border p-3 rounded w-full h-32"
-          placeholder="Message"
-        ></textarea>
-
-        {/* Captcha placeholder */}
-        <div>
-          <p className="text-sm mb-2">Please type the characters *</p>
-          <input className="border p-3 rounded w-full" />
-          <div className="mt-2 text-sm bg-gray-200 inline-block px-3 py-1">
-            p s t 5 s
-          </div>
-        </div>
-
-        <button className="bg-[#16234d] text-white px-6 py-3 rounded mt-4 flex items-center gap-2">
-          Submit 🚀
-        </button>
-
-
-      </form>
-      </div>
-    </div>
-  )
+  );
 }

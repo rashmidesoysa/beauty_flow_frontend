@@ -1,104 +1,149 @@
-import { Link } from 'react-router-dom'
-import { FaTrash, FaShoppingBag } from 'react-icons/fa'
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FaTrash, FaShoppingBag, FaExclamationTriangle, FaTruck, FaArrowLeft, FaMoneyBillWave, FaLeaf, FaLock } from "react-icons/fa";
+import { PageHero, CheckoutSteps, Thumb, pillPrimary } from "../components/store/StoreUI";
+import { useCustomerAuth } from "../context/CustomerAuthContext";
+import { shopService } from "../api/shop";
+import { formatMoney } from "../utils/format";
 
 export default function Cart() {
-  const cartItems = [
-    { id: 1, name: 'Luxury Lipstick Set', price:49.99, quantity: 2, image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa' },
-    { id: 2, name: 'Organic Face Cream', price: 39.99, quantity: 1, image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03' },
-  ]
+  const { cart, removeFromCart, updateCartQuantity, syncCartWithServer, isAuthenticated } = useCustomerAuth();
+  const [quote, setQuote] = useState(null);
+  const [checking, setChecking] = useState(false);
+  const navigate = useNavigate();
+  const cartKey = cart.map((l) => `${l.id}:${l.quantity}`).join(",");
 
-  const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
-  const shipping = 5.99
-  const total = subtotal + shipping
+  // Re-validate prices and stock with the server whenever the cart changes.
+  useEffect(() => {
+    if (!cart.length) {
+      setQuote(null);
+      return;
+    }
+    let cancelled = false;
+    setChecking(true);
+    const timer = setTimeout(() => {
+      shopService
+        .validateCart(cart.map((l) => ({ item_id: l.id, quantity: l.quantity })))
+        .then(({ data }) => {
+          if (cancelled) return;
+          setQuote(data.data);
+          syncCartWithServer(data.data.lines);
+        })
+        .catch(() => !cancelled && setQuote(null))
+        .finally(() => !cancelled && setChecking(false));
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartKey]);
+
+  const problemFor = (id) => quote?.problems?.find((p) => p.item_id === id);
+  const subtotal = quote?.subtotal ?? cart.reduce((t, l) => t + Number(l.list_price) * l.quantity, 0);
+  const shipping = quote?.shipping_fee ?? 0;
+  const total = quote?.total ?? subtotal;
+  const hasProblems = (quote?.problems?.length || 0) > 0;
+
+  const proceed = () => {
+    if (!isAuthenticated) {
+      sessionStorage.setItem("redirectAfterLogin", "/checkout");
+      navigate("/customer/login", { state: { from: { pathname: "/checkout" } } });
+      return;
+    }
+    navigate("/checkout");
+  };
+
+  const freeAt = quote?.free_shipping_threshold;
+  const toFree = freeAt ? Math.max(0, Number(freeAt) - subtotal) : null;
 
   return (
-    <div className="pt-24 pb-16 bg-gray-50 min-h-screen">
-      <div className="container mx-auto px-4">
-        <h1 className="text-3xl font-bold text-gray-800 mb-8">Shopping Cart</h1>
+    <div className="bg-cream min-h-screen pb-20">
+      <PageHero eyebrow="Your bag" title="Shopping Cart" subtitle={cart.length ? `${cart.length} product${cart.length > 1 ? "s" : ""} ready for checkout` : "Your bag is waiting to be filled"} crumbs={[{ label: "Shop", to: "/shop" }, { label: "Cart" }]} compact>
+        {cart.length > 0 && <CheckoutSteps current={0} />}
+      </PageHero>
 
-        {cartItems.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-lg">
-            <FaShoppingBag className="text-gray-400 text-6xl mx-auto mb-4" />
-            <h2 className="text-2xl font-semibold text-gray-700 mb-2">Your cart is empty</h2>
-            <p className="text-gray-500 mb-6">Looks like you haven't added any items yet</p>
-            <Link to="/shop" className="inline-block bg-pink-600 text-white px-6 py-3 rounded-lg hover:bg-pink-700">
-              Continue Shopping
-            </Link>
+      <div className="container mx-auto px-4 mt-4">
+        {cart.length === 0 ? (
+          <div className="text-center py-20 px-6 bg-white rounded-[2rem] shadow-soft border border-gray-100 max-w-2xl mx-auto">
+            <span className="mx-auto mb-5 w-20 h-20 rounded-full bg-blush flex items-center justify-center"><FaShoppingBag className="text-pink-400 text-3xl" /></span>
+            <h2 className="text-3xl font-semibold text-ink mb-2">Your cart is empty</h2>
+            <p className="text-gray-500 mb-8 font-light">Looks like you haven't added any items yet</p>
+            <Link to="/shop" className={pillPrimary}>Continue Shopping</Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Cart Items */}
-            <div className="lg:col-span-2">
-              <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-                <div className="hidden md:grid grid-cols-12 gap-4 p-4 bg-gray-50 font-semibold text-gray-700">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <div className="lg:col-span-2 space-y-4">
+              {toFree !== null && (
+                <div className="bg-white rounded-2xl border border-gray-100 shadow-soft px-5 py-4">
+                  <p className="text-sm text-gray-700 flex items-center gap-2">
+                    <FaTruck className="text-pink-500" />
+                    {toFree > 0 ? <>Add <strong className="font-medium">{formatMoney(toFree)}</strong> more for free delivery</> : "You've unlocked free delivery"}
+                  </p>
+                  <div className="mt-3 h-1.5 rounded-full bg-blush overflow-hidden">
+                    <div className="h-full rounded-full bg-gradient-to-r from-pink-400 to-purple-600 transition-all" style={{ width: `${Math.min(100, (subtotal / Number(freeAt)) * 100)}%` }} />
+                  </div>
+                </div>
+              )}
+
+              <div className="bg-white rounded-[1.75rem] shadow-soft border border-gray-100 overflow-hidden">
+                <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-blush/50 text-[11px] uppercase tracking-[0.18em] text-gray-600">
                   <div className="col-span-6">Product</div>
                   <div className="col-span-2 text-center">Price</div>
                   <div className="col-span-2 text-center">Quantity</div>
-                  <div className="col-span-2 text-center">Total</div>
+                  <div className="col-span-2 text-right">Total</div>
                 </div>
-                
-                {cartItems.map((item) => (
-                  <div key={item.id} className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 border-t items-center">
-                    <div className="md:col-span-6 flex gap-4">
-                      <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded" />
-                      <div>
-                        <h3 className="font-semibold text-gray-800">{item.name}</h3>
-                        <button className="text-red-500 text-sm mt-1 flex items-center gap-1">
-                          <FaTrash size={12} /> Remove
-                        </button>
+                {cart.map((item) => {
+                  const problem = problemFor(item.id);
+                  return (
+                    <div key={item.id} className="grid grid-cols-[auto_1fr] md:grid-cols-12 gap-x-4 gap-y-3 px-5 md:px-6 py-5 border-t first:border-t-0 md:first:border-t items-center" data-testid="cart-line">
+                      <div className="contents md:col-span-6 md:flex md:gap-4 md:items-center">
+                        <Link to={`/product/${item.id}`} className="row-span-2 md:row-span-1"><Thumb src={item.image_url} name={item.item_name} /></Link>
+                        <div className="min-w-0">
+                          <Link to={`/product/${item.id}`} className="font-display text-xl font-semibold text-gray-900 hover:text-pink-700 leading-snug">{item.item_name}</Link>
+                          <p className="text-sm text-gray-500 md:hidden mt-0.5">{formatMoney(item.list_price)}</p>
+                          {problem && (
+                            <p className="text-xs text-red-600 mt-1 flex items-center gap-1" role="alert"><FaExclamationTriangle /> {problem.message}</p>
+                          )}
+                          <button onClick={() => removeFromCart(item.id)} className="text-gray-500 hover:text-red-600 text-xs uppercase tracking-[0.14em] mt-2 flex items-center gap-1.5 transition"><FaTrash size={10} /> Remove</button>
+                        </div>
                       </div>
-                    </div>
-                    <div className="md:col-span-2 text-center">
-                      <span className="text-gray-600">{item.price}</span>
-                    </div>
-                    <div className="md:col-span-2">
-                      <div className="flex items-center justify-center gap-2">
-                        <button className="w-8 h-8 border rounded hover:bg-gray-50">-</button>
-                        <span className="w-8 text-center">{item.quantity}</span>
-                        <button className="w-8 h-8 border rounded hover:bg-gray-50">+</button>
+                      <div className="hidden md:block md:col-span-2 text-center text-gray-600">{formatMoney(item.list_price)}</div>
+                      <div className="col-start-2 md:col-start-auto md:col-span-2 flex items-center justify-between md:justify-center gap-3">
+                        <div className="flex items-center bg-cream border border-gray-200 rounded-full">
+                          <button onClick={() => updateCartQuantity(item.id, item.quantity - 1)} className="w-9 h-9 rounded-full hover:bg-blush transition" aria-label={`Decrease ${item.item_name}`}>−</button>
+                          <span className="w-7 text-center text-sm" data-testid="line-qty">{item.quantity}</span>
+                          <button onClick={() => updateCartQuantity(item.id, item.quantity + 1)} className="w-9 h-9 rounded-full hover:bg-blush transition" aria-label={`Increase ${item.item_name}`}>+</button>
+                        </div>
+                        <span className="md:hidden font-medium text-gray-900">{formatMoney(Number(item.list_price) * item.quantity)}</span>
                       </div>
+                      <div className="hidden md:block md:col-span-2 text-right font-medium text-gray-900">{formatMoney(Number(item.list_price) * item.quantity)}</div>
                     </div>
-                    <div className="md:col-span-2 text-center font-semibold text-gray-800">
-                     {(item.price * item.quantity).toFixed(2)}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
+              <Link to="/shop" className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gray-600 hover:text-pink-700"><FaArrowLeft size={10} /> Continue Shopping</Link>
             </div>
 
-            {/* Order Summary */}
-            <div>
-              <div className="bg-white rounded-lg shadow-sm p-6 sticky top-24">
-                <h2 className="text-xl font-semibold text-gray-800 mb-4">Order Summary</h2>
-                <div className="space-y-3 mb-4">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Subtotal</span>
-                    <span className="text-gray-800">{subtotal.toFixed(2)}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Shipping</span>
-                    <span className="text-gray-800">{shipping.toFixed(2)}</span>
-                  </div>
-                  <div className="border-t pt-3">
-                    <div className="flex justify-between font-semibold text-lg">
-                      <span>Total</span>
-                      <span className="text-pink-600">{total.toFixed(2)}</span>
-                    </div>
-                  </div>
-                </div>
-                <Link to="/checkout">
-                  <button className="w-full bg-pink-600 text-white py-3 rounded-lg font-semibold hover:bg-pink-700 transition">
-                    Proceed to Checkout
-                  </button>
-                </Link>
-                <Link to="/shop" className="block text-center text-pink-600 mt-4 hover:underline">
-                  Continue Shopping
-                </Link>
-              </div>
-            </div>
+            <aside className="bg-white rounded-[1.75rem] shadow-soft border border-gray-100 p-6 md:p-7 lg:sticky lg:top-32">
+              <h2 className="font-display text-2xl font-semibold text-ink mb-5">Order Summary</h2>
+              <dl className="space-y-3 text-sm">
+                <div className="flex justify-between"><dt className="text-gray-600">Subtotal</dt><dd>{formatMoney(subtotal)}</dd></div>
+                <div className="flex justify-between"><dt className="text-gray-600">Shipping</dt><dd>{!quote ? "Calculated at checkout" : shipping === 0 ? "Free" : formatMoney(shipping)}</dd></div>
+                <div className="border-t pt-4 mt-2 flex justify-between items-baseline"><dt className="font-medium text-gray-900">Total</dt><dd className="font-display text-3xl font-semibold text-ink" data-testid="cart-total">{formatMoney(total)}</dd></div>
+              </dl>
+              <button onClick={proceed} disabled={hasProblems || checking} className={`${pillPrimary} w-full mt-6 py-4`}>
+                {checking ? "Checking availability…" : hasProblems ? "Fix cart issues to continue" : "Proceed to Checkout"}
+              </button>
+              <ul className="mt-6 space-y-2.5 text-xs text-gray-500">
+                <li className="flex items-center gap-2"><FaMoneyBillWave className="text-pink-500" /> Cash on delivery, pay when it arrives</li>
+                <li className="flex items-center gap-2"><FaLeaf className="text-pink-500" /> Freshest batches ship first</li>
+                <li className="flex items-center gap-2"><FaLock className="text-pink-500" /> Prices and stock checked live</li>
+              </ul>
+            </aside>
           </div>
         )}
       </div>
     </div>
-  )
+  );
 }

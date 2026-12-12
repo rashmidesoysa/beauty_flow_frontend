@@ -1,1 +1,86 @@
 @import "tailwindcss";
+
+/*
+ * Beauty Flow design system — "Rosé & Plum".
+ * The pink / purple / gray scales are re-tuned so every existing utility
+ * (bg-pink-600, text-gray-800 …) picks up the boutique palette: dusty rose,
+ * deep plum and warm, skin-toned neutrals instead of saturated defaults.
+ */
+@theme {
+  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+
+  --color-pink-50: #fdf6f7;
+  --color-pink-100: #fbeaee;
+  --color-pink-200: #f6d3dc;
+  --color-pink-300: #eeb0c0;
+  --color-pink-400: #e2869e;
+  --color-pink-500: #cf627e;
+  --color-pink-600: #b54a67;
+  --color-pink-700: #983b55;
+  --color-pink-800: #7d3147;
+  --color-pink-900: #682b3e;
+  --color-pink-950: #3c1420;
+
+  --color-purple-50: #f9f6f9;
+  --color-purple-100: #f2eaf1;
+  --color-purple-200: #e4d4e2;
+  --color-purple-300: #cfb3cb;
+  --color-purple-400: #b48aae;
+  --color-purple-500: #956690;
+  --color-purple-600: #7b4f76;
+  --color-purple-700: #664161;
+  --color-purple-800: #543751;
+  --color-purple-900: #452e43;
+  --color-purple-950: #2a1727;
+
+  --color-gray-50: #faf8f7;
+  --color-gray-100: #f4f0ee;
+  --color-gray-200: #e9e3e0;
+  --color-gray-300: #d7cec9;
+  --color-gray-400: #aa9f9a;
+  --color-gray-500: #7e736e;
+  --color-gray-600: #605652;
+  --color-gray-700: #4a423f;
+  --color-gray-800: #2f2927;
+  --color-gray-900: #211c1b;
+  --color-gray-950: #130f0e;
+
+  --color-cream: #fbf7f4;
+  --color-blush: #f7e9e6;
+  --color-nude: #ead7cc;
+  --color-gold: #b8935a;
+  --color-ink: #2a1f24;
+
+  --shadow-soft: 0 10px 30px -12px rgb(74 40 52 / 0.18);
+  --shadow-lift: 0 22px 45px -18px rgb(74 40 52 / 0.32);
+
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    @apply bg-cream text-gray-800 font-sans;
+  }
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection { @apply bg-pink-200 text-pink-900; }
+}
+
+@utility eyebrow {
+  @apply text-[11px] font-medium uppercase tracking-[0.28em] text-pink-600;
+}
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
