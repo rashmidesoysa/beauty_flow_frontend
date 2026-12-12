@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
+import { AuthShell } from "../components/store/StoreUI";
 import {
   FaUser,
   FaEnvelope,
@@ -40,6 +41,12 @@ export default function CustomerRegister() {
     setLoading(true);
     setErrors({});
 
+    if (formData.password.length < 8 || !/[A-Za-z]/.test(formData.password) || !/\d/.test(formData.password)) {
+      setErrors({ password: ["Password must be at least 8 characters and contain letters and numbers."] });
+      setLoading(false);
+      return;
+    }
+
     if (formData.password !== formData.password_confirmation) {
       setErrors({ password_confirmation: ["Passwords do not match"] });
       setLoading(false);
@@ -49,21 +56,21 @@ export default function CustomerRegister() {
     const result = await register(formData);
 
     if (result.success) {
-      setTimeout(() => {
-        navigate(from, { replace: true });
-      }, 1000);
+      navigate(from, { replace: true });
+    } else {
+      setErrors(result.errors || {});
     }
     setLoading(false);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50 to-purple-50 py-12 px-4">
-      <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-8">
+    <AuthShell quote={<>Join for fresh stock, saved favourites and <span className="italic text-pink-300">easy</span> reorders.</>}>
+      <div className="bg-white rounded-[2rem] shadow-lift lg:shadow-soft border border-gray-100 max-w-md w-full p-8 md:p-10">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
-            <span className="text-white text-2xl font-bold">BF</span>
+          <div className="w-16 h-16 bg-gradient-to-br from-pink-300 via-pink-500 to-purple-700 shadow-soft rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-white text-2xl font-display font-semibold">BF</span>
           </div>
-          <h1 className="text-2xl font-bold text-gray-800">Create Account</h1>
+          <h1 className="text-3xl font-semibold text-gray-900">Create Account</h1>
           <p className="text-gray-500 mt-2">Join us for exclusive offers</p>
         </div>
 
@@ -79,7 +86,7 @@ export default function CustomerRegister() {
                 onChange={(e) =>
                   setFormData({ ...formData, fname: e.target.value })
                 }
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full px-3 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
                 required
               />
             </div>
@@ -93,7 +100,7 @@ export default function CustomerRegister() {
                 onChange={(e) =>
                   setFormData({ ...formData, lname: e.target.value })
                 }
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full px-3 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
                 required
               />
             </div>
@@ -109,7 +116,7 @@ export default function CustomerRegister() {
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full pl-10 pr-3 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
                 required
               />
             </div>
@@ -125,7 +132,7 @@ export default function CustomerRegister() {
                 onChange={(e) =>
                   setFormData({ ...formData, phone: e.target.value })
                 }
-                className="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full pl-10 pr-3 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
                 required
               />
             </div>
@@ -141,7 +148,7 @@ export default function CustomerRegister() {
                 onChange={(e) =>
                   setFormData({ ...formData, address: e.target.value })
                 }
-                className="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full pl-10 pr-3 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
               />
             </div>
           </div>
@@ -157,7 +164,7 @@ export default function CustomerRegister() {
                   onChange={(e) =>
                     setFormData({ ...formData, city: e.target.value })
                   }
-                  className="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                  className="w-full pl-10 pr-3 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
                 />
               </div>
             </div>
@@ -173,7 +180,7 @@ export default function CustomerRegister() {
                   onChange={(e) =>
                     setFormData({ ...formData, postal_code: e.target.value })
                   }
-                  className="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                  className="w-full pl-10 pr-3 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
                 />
               </div>
             </div>
@@ -191,7 +198,7 @@ export default function CustomerRegister() {
                 onChange={(e) =>
                   setFormData({ ...formData, password: e.target.value })
                 }
-                className="w-full pl-10 pr-10 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full pl-10 pr-10 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
                 required
               />
               <button
@@ -219,7 +226,7 @@ export default function CustomerRegister() {
                     password_confirmation: e.target.value,
                   })
                 }
-                className="w-full pl-10 pr-10 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full pl-10 pr-10 py-3 border border-gray-200 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 transition"
                 required
               />
               <button
@@ -237,10 +244,20 @@ export default function CustomerRegister() {
             )}
           </div>
 
+          {Object.keys(errors).filter((k) => k !== "password_confirmation").length > 0 && (
+            <ul className="rounded-lg bg-red-50 text-red-700 p-3 text-sm list-disc pl-6" role="alert">
+              {Object.entries(errors)
+                .filter(([k]) => k !== "password_confirmation")
+                .map(([k, v]) => (
+                  <li key={k}>{Array.isArray(v) ? v[0] : v}</li>
+                ))}
+            </ul>
+          )}
+
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-pink-500 to-purple-500 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full bg-ink text-white py-3.5 rounded-full text-sm uppercase tracking-[0.18em] shadow-soft hover:bg-purple-800 transition disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {loading ? <FaSpinner className="animate-spin" /> : "Register"}
           </button>
@@ -258,6 +275,6 @@ export default function CustomerRegister() {
           </p>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 }

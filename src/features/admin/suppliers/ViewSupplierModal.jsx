@@ -37,7 +37,7 @@ export default function ViewSupplierModal({
           className="fixed inset-0 bg-black/30 backdrop-blur-sm"
           onClick={onClose}
         />
-        <div className="relative bg-white rounded-lg shadow-xl max-w-2xl w-full">
+        <div className="relative bg-white rounded-2xl shadow-lift max-w-2xl w-full">
           <div className="flex justify-between items-center p-4 border-b">
             <h2 className="text-xl font-semibold">Supplier Details</h2>
             <button
@@ -184,7 +184,7 @@ export default function ViewSupplierModal({
                 onClose();
                 onEdit();
               }}
-              className="px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-lg font-semibold hover:opacity-90 transition flex items-center gap-2"
+              className="px-4 py-2 bg-ink text-white shadow-soft rounded-full font-semibold hover:bg-purple-800 transition flex items-center gap-2"
             >
               <FaEdit size={14} />
               Edit Supplier

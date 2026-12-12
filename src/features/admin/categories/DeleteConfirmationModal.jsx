@@ -18,7 +18,7 @@ export default function DeleteConfirmationModal({
         />
 
         {/* Modal */}
-        <div className="relative bg-white rounded-lg shadow-xl max-w-md w-full">
+        <div className="relative bg-white rounded-2xl shadow-lift max-w-md w-full">
           <div className="p-6">
             <div className="flex items-center justify-center mb-4">
               <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">

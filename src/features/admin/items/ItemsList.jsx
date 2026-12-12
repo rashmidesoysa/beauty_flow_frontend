@@ -102,7 +102,7 @@ export default function ItemsList() {
     <div className="p-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
+          <h1 className="text-2xl md:text-4xl font-semibold text-gray-900">
             Items
           </h1>
           <p className="text-gray-500 mt-1">Manage your inventory items</p>
@@ -112,14 +112,14 @@ export default function ItemsList() {
             setSelectedItem(null);
             setModalMode("add");
           }}
-          className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-6 py-2 rounded-lg flex items-center gap-2 hover:opacity-90"
+          className="bg-ink text-white shadow-soft px-6 py-2 rounded-full flex items-center gap-2 hover:bg-purple-800"
         >
           <FaPlus size={16} /> Add Item
         </button>
       </div>
 
       {/* Search */}
-      <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
+      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-4 mb-6">
         <div className="relative">
           <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
           <input
@@ -133,7 +133,7 @@ export default function ItemsList() {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden">
         {loading ? (
           <div className="flex justify-center items-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-pink-600"></div>
@@ -142,7 +142,7 @@ export default function ItemsList() {
           <>
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-50 border-b">
+                <thead className="bg-blush/40 border-b border-gray-100 text-[11px] uppercase tracking-[0.14em]">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                       #
