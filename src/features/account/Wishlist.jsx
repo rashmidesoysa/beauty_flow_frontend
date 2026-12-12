@@ -18,11 +18,12 @@ export default function Wishlist() {
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold text-gray-900 mb-4">Wishlist</h1>
+      <h1 className="text-3xl md:text-4xl font-semibold text-ink mb-1">Wishlist</h1>
+      <p className="text-gray-500 font-light mb-6">{visible.length ? `${visible.length} saved favourite${visible.length > 1 ? "s" : ""}` : "Save the products you love for later."}</p>
       {visible.length === 0 ? (
-        <EmptyState title="Your wishlist is empty" message="Tap the heart on any product to save it here." action={<Link to="/shop" className="text-pink-600 font-semibold">Browse products</Link>} />
+        <EmptyState title="Your wishlist is empty" message="Tap the heart on any product to save it here." action={<Link to="/shop" className="inline-flex bg-ink text-white px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] hover:bg-purple-800">Browse products</Link>} />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
           {visible.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       )}

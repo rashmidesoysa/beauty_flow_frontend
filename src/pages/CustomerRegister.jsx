@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
+import { AuthShell } from "../components/store/StoreUI";
 import {
   FaUser,
   FaEnvelope,
@@ -63,8 +64,8 @@ export default function CustomerRegister() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blush via-cream to-purple-100 py-12 px-4">
-      <div className="bg-white rounded-[2rem] shadow-lift max-w-md w-full p-8 md:p-10">
+    <AuthShell quote={<>Join for fresh stock, saved favourites and <span className="italic text-pink-300">easy</span> reorders.</>}>
+      <div className="bg-white rounded-[2rem] shadow-lift lg:shadow-soft border border-gray-100 max-w-md w-full p-8 md:p-10">
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-gradient-to-br from-pink-300 via-pink-500 to-purple-700 shadow-soft rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-white text-2xl font-display font-semibold">BF</span>
@@ -274,6 +275,6 @@ export default function CustomerRegister() {
           </p>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 }

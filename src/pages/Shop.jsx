@@ -135,17 +135,17 @@ export default function Shop() {
             <h1 className="text-5xl font-semibold text-ink">Shop</h1>
             <p className="text-gray-500 mt-1 font-light">{meta ? `${meta.total} beautiful products` : "Discover our beauty collection"}</p>
           </div>
-          <div className="flex gap-2">
-            <form
+          <div className="flex gap-2 w-full md:w-auto">
+            <form className="flex-1 md:flex-none"
               onSubmit={(e) => {
                 e.preventDefault();
                 setFilter("search", searchInput.trim());
               }}
               role="search"
             >
-              <input value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Search…" aria-label="Search the shop" className={`${inputClass} w-48`} />
+              <input value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Search…" aria-label="Search the shop" className={`${inputClass} w-full md:w-48`} />
             </form>
-            <select aria-label="Sort products" value={filters.sort} onChange={(e) => setFilter("sort", e.target.value)} className={`${inputClass} w-48`}>
+            <select aria-label="Sort products" value={filters.sort} onChange={(e) => setFilter("sort", e.target.value)} className={`${inputClass} w-36 md:w-48`}>
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>{s.label}</option>
               ))}

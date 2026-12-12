@@ -65,15 +65,15 @@ export default function Profile() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-semibold text-gray-900">Profile & security</h1>
+      <div><h1 className="text-3xl md:text-4xl font-semibold text-ink mb-1">Profile & security</h1><p className="text-gray-500 font-light">Keep your delivery details and password up to date.</p></div>
       {!user?.email_verified && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl p-4 text-sm flex flex-wrap items-center justify-between gap-2">
           <span>Your e-mail address ({user?.email}) is not verified yet.</span>
           <button onClick={resend} className="font-semibold underline">Resend verification e-mail</button>
         </div>
       )}
-      <form onSubmit={save} className="bg-white rounded-2xl shadow-soft border border-gray-100 p-6 grid grid-cols-1 md:grid-cols-2 gap-4" noValidate>
-        <h2 className="md:col-span-2 font-semibold">Personal details</h2>
+      <form onSubmit={save} className="bg-white rounded-[1.75rem] shadow-soft border border-gray-100 p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-4" noValidate>
+        <h2 className="md:col-span-2 font-display text-2xl font-semibold text-ink">Personal details</h2>
         <Field label="First name" htmlFor="fname" error={errors.fname} required><input id="fname" className={inputClass} value={form.fname} onChange={set("fname")} /></Field>
         <Field label="Last name" htmlFor="lname" error={errors.lname} required><input id="lname" className={inputClass} value={form.lname} onChange={set("lname")} /></Field>
         <Field label="Phone" htmlFor="phone" error={errors.phone} required><input id="phone" className={inputClass} value={form.phone} onChange={set("phone")} /></Field>
@@ -84,8 +84,8 @@ export default function Profile() {
         <div className="md:col-span-2"><button className={btnPrimary} disabled={saving}>{saving ? "Saving…" : "Save changes"}</button></div>
       </form>
 
-      <form onSubmit={changePassword} className="bg-white rounded-2xl shadow-soft border border-gray-100 p-6 grid grid-cols-1 md:grid-cols-3 gap-4" noValidate>
-        <h2 className="md:col-span-3 font-semibold">Change password</h2>
+      <form onSubmit={changePassword} className="bg-white rounded-[1.75rem] shadow-soft border border-gray-100 p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-4" noValidate>
+        <h2 className="md:col-span-3 font-display text-2xl font-semibold text-ink">Change password</h2>
         <Field label="Current password" htmlFor="current_password" error={pwErrors.current_password}><input id="current_password" type="password" autoComplete="current-password" className={inputClass} value={pw.current_password} onChange={setP("current_password")} /></Field>
         <Field label="New password" htmlFor="new_password" error={pwErrors.password}><input id="new_password" type="password" autoComplete="new-password" className={inputClass} value={pw.password} onChange={setP("password")} /></Field>
         <Field label="Confirm new password" htmlFor="password_confirmation" error={pwErrors.password_confirmation}><input id="password_confirmation" type="password" autoComplete="new-password" className={inputClass} value={pw.password_confirmation} onChange={setP("password_confirmation")} /></Field>

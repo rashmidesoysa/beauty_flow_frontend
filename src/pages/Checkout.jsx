@@ -9,6 +9,7 @@ import { formatMoney } from "../utils/format";
 import { validateShipping } from "../utils/validation";
 import { errorMessage, fieldErrors } from "../utils/errors";
 import { Field, inputClass } from "../components/ui/Kit";
+import { PageHero, CheckoutSteps, Thumb, pillPrimary } from "../components/store/StoreUI";
 
 export default function Checkout() {
   const { cart, user, clearCart, syncCartWithServer } = useCustomerAuth();
@@ -88,12 +89,15 @@ export default function Checkout() {
   const total = quote?.total ?? subtotal;
 
   return (
-    <div className="pt-36 pb-20 bg-cream min-h-screen">
-      <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-semibold text-ink mb-10">Checkout</h1>
-        <form onSubmit={submit} noValidate className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 bg-white rounded-2xl shadow-soft border border-gray-100 p-6 space-y-4">
-            <h2 className="text-2xl font-semibold text-ink">Delivery details</h2>
+    <div className="bg-cream min-h-screen pb-20">
+      <PageHero eyebrow="Secure checkout" title="Checkout" subtitle="Tell us where to deliver. You pay in cash when it arrives." crumbs={[{ label: "Cart", to: "/cart" }, { label: "Checkout" }]} compact>
+        <CheckoutSteps current={1} />
+      </PageHero>
+      <div className="container mx-auto px-4 mt-4">
+        <form onSubmit={submit} noValidate className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <div className="lg:col-span-2 space-y-6">
+          <div className="bg-white rounded-[1.75rem] shadow-soft border border-gray-100 p-6 md:p-8 space-y-4">
+            <h2 className="font-display text-2xl font-semibold text-ink flex items-center gap-3"><span className="w-8 h-8 rounded-full bg-blush text-pink-700 text-sm font-sans flex items-center justify-center">1</span> Delivery details</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field label="Full name" htmlFor="name" error={errors.name} required>
                 <input id="name" className={inputClass} value={form.name} onChange={set("name")} autoComplete="name" />
@@ -117,30 +121,38 @@ export default function Checkout() {
               <textarea id="notes" rows={2} maxLength={500} className={inputClass} value={form.notes} onChange={set("notes")} placeholder="e.g. call before delivery" />
             </Field>
 
-            <h2 className="text-2xl font-semibold text-ink pt-2">Payment method</h2>
-            <div className="flex items-center gap-3 border border-pink-300 bg-blush/70 rounded-2xl p-4">
+          </div>
+          <div className="bg-white rounded-[1.75rem] shadow-soft border border-gray-100 p-6 md:p-8 space-y-4">
+            <h2 className="font-display text-2xl font-semibold text-ink flex items-center gap-3"><span className="w-8 h-8 rounded-full bg-blush text-pink-700 text-sm font-sans flex items-center justify-center">2</span> Payment method</h2>
+            <div className="flex items-center gap-4 border border-pink-300 bg-blush/70 rounded-2xl p-5">
               <FaMoneyBillWave className="text-pink-600 text-xl" />
               <div>
-                <p className="font-semibold text-gray-800">Cash on Delivery</p>
+                <p className="font-medium text-gray-900">Cash on Delivery</p>
                 <p className="text-sm text-gray-600">Pay in cash when your order arrives.</p>
               </div>
+              <span className="ml-auto w-5 h-5 rounded-full border-[6px] border-pink-600 bg-white" aria-hidden />
             </div>
           </div>
+          </div>
 
-          <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-6 h-fit">
-            <h2 className="text-2xl font-semibold text-ink mb-4">Order summary</h2>
-            <ul className="space-y-2 text-sm">
+          <aside className="bg-white rounded-[1.75rem] shadow-soft border border-gray-100 p-6 md:p-7 lg:sticky lg:top-32">
+            <h2 className="font-display text-2xl font-semibold text-ink mb-5">Order summary</h2>
+            <ul className="space-y-4 text-sm">
               {cart.map((l) => (
-                <li key={l.id} className="flex justify-between gap-2">
-                  <span className="text-gray-700">{l.item_name} × {l.quantity}</span>
-                  <span>{formatMoney(Number(l.list_price) * l.quantity)}</span>
+                <li key={l.id} className="flex items-center gap-3">
+                  <span className="relative">
+                    <Thumb src={l.image_url} name={l.item_name} className="w-14 h-16" />
+                    <span className="absolute -top-1.5 -right-1.5 bg-ink text-white text-[10px] rounded-full min-w-5 h-5 px-1 flex items-center justify-center">{l.quantity}</span>
+                  </span>
+                  <span className="flex-1 text-gray-800 leading-snug">{l.item_name} × {l.quantity}</span>
+                  <span className="text-gray-900">{formatMoney(Number(l.list_price) * l.quantity)}</span>
                 </li>
               ))}
             </ul>
-            <hr className="my-4 border-gray-100" />
-            <div className="flex justify-between mb-2"><span>Subtotal</span><span>{formatMoney(subtotal)}</span></div>
-            <div className="flex justify-between mb-2"><span>Shipping</span><span>{!quote ? "…" : shipping === 0 ? "Free" : formatMoney(shipping)}</span></div>
-            <div className="flex justify-between font-bold text-lg mt-3"><span>Total payable</span><span className="text-ink" data-testid="checkout-total">{formatMoney(total)}</span></div>
+            <hr className="my-5 border-gray-100" />
+            <div className="flex justify-between mb-2 text-sm"><span className="text-gray-600">Subtotal</span><span>{formatMoney(subtotal)}</span></div>
+            <div className="flex justify-between mb-2 text-sm"><span className="text-gray-600">Shipping</span><span>{!quote ? "…" : shipping === 0 ? "Free" : formatMoney(shipping)}</span></div>
+            <div className="flex justify-between items-baseline border-t pt-4 mt-3"><span className="font-medium text-gray-900">Total payable</span><span className="font-display text-3xl font-semibold text-ink" data-testid="checkout-total">{formatMoney(total)}</span></div>
             {quote?.problems?.length > 0 && (
               <p className="mt-4 text-sm text-red-600" role="alert">
                 {quote.problems[0].message} <Link to="/cart" className="underline font-semibold">Review your cart</Link>
@@ -152,11 +164,11 @@ export default function Checkout() {
                 <button type="button" className="underline font-semibold" onClick={() => { setQuoteFailed(false); setAttempt((n) => n + 1); }}>Try again</button>
               </p>
             )}
-            <button type="submit" disabled={placing || !quote || quote.problems?.length > 0} className="mt-6 w-full bg-ink text-white py-4 rounded-full text-sm uppercase tracking-[0.18em] shadow-soft hover:bg-purple-800 disabled:bg-gray-300 flex items-center justify-center gap-2">
+            <button type="submit" disabled={placing || !quote || quote.problems?.length > 0} className={`${pillPrimary} w-full mt-6 py-4`}>
               <FaLock size={14} /> {placing ? "Placing order…" : !quote && !quoteFailed ? "Checking availability…" : "Place order"}
             </button>
-            <Link to="/cart" className="block text-pink-600 text-sm mt-4 hover:underline">← Back to cart</Link>
-          </div>
+            <Link to="/cart" className="block text-center text-xs uppercase tracking-[0.18em] text-gray-600 mt-5 hover:text-pink-700">← Back to cart</Link>
+          </aside>
         </form>
       </div>
     </div>

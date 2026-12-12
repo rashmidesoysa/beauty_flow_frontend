@@ -35,8 +35,8 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-white/80">
       <div className="container mx-auto px-4 pt-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 pb-12">
+          <div className="col-span-2 lg:col-span-4">
             <p className="font-display text-3xl font-semibold text-white">Beauty Flow</p>
             <p className="text-[10px] tracking-[0.35em] uppercase text-pink-300 mt-1">Cosmetics &amp; Care</p>
             <p className="text-sm text-white/60 mt-5 max-w-xs font-light leading-relaxed">
@@ -64,11 +64,11 @@ export default function Footer() {
             </div>
           ))}
 
-          <div className="lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <h3 className="text-[11px] uppercase tracking-[0.25em] text-white mb-5">Visit &amp; contact</h3>
             <ul className="space-y-3 text-sm text-white/60">
-              <li className="flex items-center gap-3"><FaMapMarkerAlt className="text-pink-300" /> 45 Gimpatha Road, Keselwatta</li>
-              <li className="flex items-center gap-3"><FaPhone className="text-pink-300" /> +94 70 123 4567</li>
+              <li className="flex items-center gap-3"><FaMapMarkerAlt className="text-pink-300" /> 45 Keselwatta Street, Colombo 03</li>
+              <li className="flex items-center gap-3"><FaPhone className="text-pink-300" /> +94 70 162 8966</li>
               <li className="flex items-center gap-3"><FaEnvelope className="text-pink-300" /> info@beautyflow.com</li>
             </ul>
           </div>
